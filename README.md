@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/dblock/frontrun-js/master/assets/logo.svg" alt="Frontrun logo: a red and a green chevron on a yellow square" width="160">
+<img src="https://raw.githubusercontent.com/dblock/frontrun-js/master/assets/logo.svg" alt="Frontrun logo: a red and a green chevron on a yellow square" width="112">
 
 # Frontrun
 
