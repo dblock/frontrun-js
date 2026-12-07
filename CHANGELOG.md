@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 (Next)
+
+- Your contribution here.
+
 ## 0.1.0 (2026/12/07)
 
 - [#2](https://github.com/dblock/frontrun-js/pull/2): Order and select Vitest, Jest, and Mocha tests by changed lines and recent failures, and add the `frontrun` command - [@dblock](https://github.com/dblock).

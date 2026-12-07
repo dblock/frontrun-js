@@ -1,6 +1,6 @@
 {
   "name": "frontrun",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Run the JavaScript tests most likely to fail first, based on the code you changed and the tests that failed last time.",
   "type": "module",
   "exports": {
