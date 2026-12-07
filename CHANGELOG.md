@@ -8,4 +8,5 @@
 - [#6](https://github.com/dblock/frontrun-js/pull/6): Review the documentation for end users, and move details into `docs/` - [@dblock](https://github.com/dblock).
 - [#7](https://github.com/dblock/frontrun-js/pull/7): Add a logo - [@dblock](https://github.com/dblock).
 - [#8](https://github.com/dblock/frontrun-js/pull/8): Add demos for Vitest, Jest, and Mocha, with recordings - [@dblock](https://github.com/dblock).
+- [#9](https://github.com/dblock/frontrun-js/pull/9): Move coverage and benchmarks into their own GitHub Actions workflows - [@dblock](https://github.com/dblock).
 - Your contribution here.

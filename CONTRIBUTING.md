@@ -26,10 +26,10 @@ Keep Markdown paragraphs on one source line. Use title case for Markdown heading
 
 Continuous integration has these conventions:
 
-- Test, Lint, and Package are separate GitHub Actions workflows with least-privilege permissions, npm caching, and a concurrency group that cancels superseded pull request runs.
+- Test, Lint, Package, Coverage, and Benchmarks are separate GitHub Actions workflows with least-privilege permissions, npm caching, and a concurrency group that cancels superseded pull request runs.
 - The Test matrix uses one `matrix.entry` array of explicit inline combinations, without `include` or `exclude`, and covers the supported Node.js floor and current releases.
 - One entry installs the oldest supported Vitest, Jest, and Mocha over the locked versions.
-- A coverage job reports to Coveralls, and a Benchmarks job runs the quick benchmarks.
+- Coverage reports to Coveralls, and Benchmarks runs the quick benchmarks.
 - Package validates the packed consumer on Linux and macOS. The packed-consumer test lists the archive with `tar` instead of parsing `npm pack --json`, whose output differs between npm 11 and the release workflow's npm 12.
 - No Danger checks are configured.
 
@@ -53,7 +53,7 @@ Add focused behavioral tests for new or fixed behavior, including errors and edg
 `bench/index.js` uses [tinybench](https://github.com/tinylibs/tinybench) on generated Git repositories with 100, 1,000, and 5,000 tests, ten per file, each covering ranges of three modules, with three changed lines. A seeded generator makes every run identical. Before timing, it checks that Frontrun finds exactly the tests that ran the changed lines.
 
 - `npm run bench` runs every size for one second per task.
-- `npm run bench:quick` runs 100 and 1,000 tests for 200 milliseconds per task. CI runs it in the Benchmarks job and posts the table to the job summary, without thresholds, because runners vary.
+- `npm run bench:quick` runs 100 and 1,000 tests for 200 milliseconds per task. CI runs it in the Benchmarks workflow and posts the table to the job summary, without thresholds, because runners vary.
 
 It measures reading the coverage map, indexing it, loading a plan with `git diff`, ordering test files, aligning lines without a source map, and `frontrun list`. To compare a change, run `npm run bench` on the base and on the change on the same idle machine, several times each, and compare medians.
 
