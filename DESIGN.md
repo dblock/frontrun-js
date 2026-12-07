@@ -1,6 +1,6 @@
 # Design
 
-Frontrun orders and selects tests inside a project's own Vitest, Jest, or Mocha run. It is not a test runner, a remote service, or a test sharding tool. It ports the design of the [Frontrun](https://github.com/dblock/frontrun) Ruby gem. See the [README](README.md) and [docs](docs/) for usage, options, and limitations.
+Frontrun orders and selects tests inside a project's own Vitest, Jest, or Mocha run. It is not a test runner, a remote service, or a test sharding tool. It shares its design with [Frontrun for Ruby](https://github.com/dblock/frontrun). See the [README](README.md) and [docs](docs/) for usage, options, and limitations.
 
 ## Goals
 
