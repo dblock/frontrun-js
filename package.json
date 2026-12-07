@@ -1,0 +1,76 @@
+{
+  "name": "frontrun",
+  "version": "0.1.0",
+  "description": "Run the JavaScript tests most likely to fail first, based on the code you changed and the tests that failed last time.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./types/index.d.ts",
+  "files": [
+    "src/",
+    "types/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "test:coverage": "c8 --reporter=text --reporter=lcov node --test \"test/**/*.test.js\"",
+    "lint": "npm run lint:code && npm run lint:types && npm run lint:markdown",
+    "lint:code": "eslint .",
+    "lint:types": "tsc -p tsconfig.json --noEmit",
+    "lint:markdown": "eslint --config eslint.config-markdown.js \"**/*.md\"",
+    "types": "node -e \"require('node:fs').rmSync('types',{recursive:true,force:true})\" && tsc -p tsconfig.json --declaration --emitDeclarationOnly --outDir types",
+    "prepack": "npm run types",
+    "package:check": "node --test test/package.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dblock/frontrun-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dblock/frontrun-js/issues"
+  },
+  "homepage": "https://github.com/dblock/frontrun-js#readme",
+  "license": "MIT",
+  "author": "dblock",
+  "keywords": [
+    "vitest",
+    "jest",
+    "mocha",
+    "test-impact-analysis",
+    "test-prioritization",
+    "test-selection",
+    "coverage",
+    "ci"
+  ],
+  "c8": {
+    "include": [
+      "src/**/*.js"
+    ]
+  },
+  "devDependencies": {
+    "@cspell/dict-en_us": "^4.4.43",
+    "@cspell/dict-software-terms": "^5.4.11",
+    "@eslint/js": "^10.0.1",
+    "@eslint/markdown": "^9.0.0",
+    "@types/node": "^26.6.11",
+    "c8": "^12.0.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-markdown-links": "^0.11.0",
+    "eslint-plugin-markdown-links-unlinked": "^0.1.0",
+    "eslint-plugin-markdown-preferences": "^0.44.0",
+    "eslint-plugin-markdown-preferences-paragraph": "^0.3.0",
+    "eslint-plugin-prose-spellcheck": "^0.2.0",
+    "globals": "^17.15.0",
+    "typescript": "^7.0.2"
+  }
+}

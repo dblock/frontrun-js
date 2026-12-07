@@ -1,0 +1,8 @@
+node_modules/
+coverage/
+types/
+tmp/
+*.tgz
+.env
+.env.*
+.npmrc
