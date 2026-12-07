@@ -4,6 +4,7 @@ frontrun
 Frontrun
 js
 JSDoc
+SVG
 tinybench
 Vitest
 Vitest's
