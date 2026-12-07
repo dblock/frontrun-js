@@ -1,6 +1,6 @@
 # Design
 
-Frontrun orders and selects tests inside a project's own Vitest, Jest, or Mocha run. It is not a test runner, a remote service, or a test sharding tool. It shares its design with [Frontrun for Ruby](https://github.com/dblock/frontrun). See the [README](README.md) and [docs](docs/) for usage, options, and limitations.
+Frontrun orders and selects tests inside a project's own Vitest, Jest, or Mocha run. It is not a test runner, a remote service, or a test sharding tool. It shares its design with [Frontrun for Ruby](https://github.com/dblock/frontrun-rb). See the [README](README.md) and [docs](docs/) for usage, options, and limitations.
 
 ## Goals
 
@@ -71,4 +71,4 @@ Benchmarks use [tinybench](https://github.com/tinylibs/tinybench), a maintained 
 
 ## Logo
 
-The logo in `assets/logo.svg` is a hand-written SVG adapted from the [Frontrun](https://github.com/dblock/frontrun) Ruby gem's logo, which uses the same MIT license: two chevrons, like a fast-forward button. The red chevron comes first, for the failing tests that run first, and the green one follows, for the tests that pass. The red is the xterm terminal red `#cd0000`, as in the Ruby logo. The square is JavaScript yellow `#f7df1e` instead of dark green, and the green is darkened from `#00cd00` to `#008a00` to stay visible on yellow. Two chevrons with a gap stay legible down to 16 pixels. Edit the SVG directly; no render step is needed. The README links it from the `master` branch by absolute URL, so it also shows on npm, and the package does not include it.
+The logo in `assets/logo.svg` is a hand-written SVG adapted from the [Frontrun](https://github.com/dblock/frontrun-rb) Ruby gem's logo, which uses the same MIT license: two chevrons, like a fast-forward button. The red chevron comes first, for the failing tests that run first, and the green one follows, for the tests that pass. The red is the xterm terminal red `#cd0000`, as in the Ruby logo. The square is JavaScript yellow `#f7df1e` instead of dark green, and the green is darkened from `#00cd00` to `#008a00` to stay visible on yellow. Two chevrons with a gap stay legible down to 16 pixels. Edit the SVG directly; no render step is needed. The README links it from the `master` branch by absolute URL, so it also shows on npm, and the package does not include it.
