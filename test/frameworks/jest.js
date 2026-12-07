@@ -2,7 +2,10 @@ import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 
-/** How the tests run Jest: the arguments that start it, and the project of the scenario that test/runners.test.js runs with every framework. */
+/**
+ * How the tests run Jest: the arguments that start it, and the project of the shared scenario in scenario.js.
+ * @type {import("../helpers.js").Runner}
+ */
 export default {
   command: [path.join(ROOT, "node_modules", "jest", "bin", "jest.js"), "--runInBand"],
   files: {
@@ -12,5 +15,6 @@ export default {
     "test/sub.test.js": 'const { sub } = require("../src/math.js");\ntest("subtracts", () => {\n  expect(sub(3, 2)).toBe(1);\n});\n',
   },
   math: (source) => `${source}\nmodule.exports = { add, sub };\n`,
+  oldest: ["jest@30.0", "@jest/test-sequencer@30.0"],
   args: ["--verbose"],
 };

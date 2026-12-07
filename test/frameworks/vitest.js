@@ -2,7 +2,10 @@ import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 
-/** How the tests run Vitest: the arguments that start it, and the project of the scenario that test/runners.test.js runs with every framework. */
+/**
+ * How the tests run Vitest: the arguments that start it, and the project of the shared scenario in scenario.js.
+ * @type {import("../helpers.js").Runner}
+ */
 export default {
   command: [path.join(ROOT, "node_modules", "vitest", "vitest.mjs"), "run"],
   files: {
@@ -12,5 +15,6 @@ export default {
     "test/sub.test.js": 'import { expect, test } from "vitest";\nimport { sub } from "../src/math.js";\ntest("subtracts", () => {\n  expect(sub(3, 2)).toBe(1);\n});\n',
   },
   math: (source) => `${source}\nexport { add, sub };\n`,
+  oldest: ["vitest@3.2"],
   args: ["--reporter=verbose"],
 };

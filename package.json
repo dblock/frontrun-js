@@ -42,6 +42,7 @@
   },
   "scripts": {
     "test": "node --test \"test/**/*.test.js\"",
+    "test:core": "node --test \"test/*.test.js\"",
     "test:coverage": "c8 --reporter=text --reporter=lcov node --test \"test/**/*.test.js\"",
     "lint": "npm run lint:code && npm run lint:types && npm run lint:markdown",
     "lint:code": "eslint .",

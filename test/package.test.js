@@ -134,7 +134,7 @@ test("installed archive exposes the entry point and types", async () => {
 });
 
 // Runs after the test above, which installs the archive. The runners are optional peers, so this
-// checks only what works without them; test/runners.test.js runs each integration with its runner.
+// checks only what works without them; test/frameworks/ runs each integration with its runner.
 test("installed archive exposes the integrations and the command", async () => {
   const consumer = join(workspace, "consumer");
   const script = [

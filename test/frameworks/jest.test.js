@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
 import { after, describe, test } from "node:test";
 import { BAD_CONFIG, cleanup, commitAll, data, fixture, runTests, write } from "../helpers.js";
+import setup from "./jest.js";
+import { scenario } from "./scenario.js";
 
 after(cleanup);
+
+scenario("jest", setup);
 
 describe("jest", { concurrency: false }, () => {
   const dir = fixture(
@@ -19,7 +23,7 @@ describe("jest", { concurrency: false }, () => {
    * @param {string[]} args
    * @param {NodeJS.ProcessEnv} [env]
    */
-  const run = (args, env) => runTests("jest", dir, args, env);
+  const run = (args, env) => runTests(setup.command, dir, args, env);
 
   test("does not record while Jest's V8 coverage is on", () => {
     const result = run(["--coverage", "--coverageProvider=v8"]);

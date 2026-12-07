@@ -2,7 +2,10 @@ import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 
-/** How the tests run Mocha: the arguments that start it, and the project of the scenario that test/runners.test.js runs with every framework. */
+/**
+ * How the tests run Mocha: the arguments that start it, and the project of the shared scenario in scenario.js.
+ * @type {import("../helpers.js").Runner}
+ */
 export default {
   command: [path.join(ROOT, "node_modules", "mocha", "bin", "mocha.js")],
   files: {
@@ -12,5 +15,6 @@ export default {
     "test/sub.test.js": 'import assert from "node:assert";\nimport { sub } from "../src/math.js";\nit("subtracts", () => {\n  assert.equal(sub(3, 2), 1);\n});\n',
   },
   math: (source) => `${source}\nexport { add, sub };\n`,
+  oldest: ["mocha@10"],
   args: [],
 };

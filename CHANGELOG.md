@@ -10,4 +10,5 @@
 - [#8](https://github.com/dblock/frontrun-js/pull/8): Add demos for Vitest, Jest, and Mocha, with recordings - [@dblock](https://github.com/dblock).
 - [#9](https://github.com/dblock/frontrun-js/pull/9): Move coverage and benchmarks into their own GitHub Actions workflows - [@dblock](https://github.com/dblock).
 - [#10](https://github.com/dblock/frontrun-js/pull/10): Move each test framework into its own folder in `src/frameworks/` - [@dblock](https://github.com/dblock).
+- [#11](https://github.com/dblock/frontrun-js/pull/11): Test each framework in its own file and workflow - [@dblock](https://github.com/dblock).
 - Your contribution here.

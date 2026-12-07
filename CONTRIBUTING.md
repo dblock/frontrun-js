@@ -27,8 +27,10 @@ Keep Markdown paragraphs on one source line. Use title case for Markdown heading
 Continuous integration has these conventions:
 
 - Test, Lint, Package, Coverage, and Benchmarks are separate GitHub Actions workflows with least-privilege permissions, npm caching, and a concurrency group that cancels superseded pull request runs.
-- The Test matrix uses one `matrix.entry` array of explicit inline combinations, without `include` or `exclude`, and covers the supported Node.js floor and current releases.
-- One entry installs the oldest supported Vitest, Jest, and Mocha over the locked versions.
+- Each matrix uses one `matrix.entry` array of explicit inline combinations, without `include` or `exclude`.
+- Test runs the core tests on the supported Node.js floor and current releases, and on Windows.
+- Each framework has its own workflow, such as Test Mocha in `test-mocha.yml`. It calls `test-framework.yml`, which runs that framework's tests on the development Node.js.
+- Test also runs every framework's tests together on the oldest Node.js with the oldest supported versions, and on Windows. `test/frameworks/oldest.js` installs those versions.
 - Coverage reports to Coveralls, and Benchmarks runs the quick benchmarks.
 - Package validates the packed consumer on Linux and macOS. The packed-consumer test lists the archive with `tar` instead of parsing `npm pack --json`, whose output differs between npm 11 and the release workflow's npm 12.
 - No Danger checks are configured.
@@ -38,10 +40,10 @@ Continuous integration has these conventions:
 Tests live in `test/` and use `node --test`.
 
 - `test/helpers.js` creates temporary Git repositories with linked runners and runs Vitest, Jest, Mocha, and the `frontrun` command in subprocesses with a clean environment.
-- `test/runners.test.js` runs the same scenario with every framework: record, change a line, select, fail, disable, and add a file. `test/frameworks/<name>.js` has each framework's command and project.
-- `test/frameworks/<name>.test.js` covers each runner's own options, such as filters, `.only`, shards, TypeScript, nested suites, and invalid configuration.
-- `test/frameworks.test.js` checks that each framework has an export, optional peer dependencies, and tests.
-- The other tests cover the core modules and the command directly.
+- `test/frameworks/<name>.test.js` has one framework's tests. It runs the scenario in `test/frameworks/scenario.js`, which is the same for every framework: record, change a line, select, fail, disable, and add a file. Then it covers the runner's own options, such as filters, `.only`, shards, TypeScript, nested suites, and invalid configuration.
+- `test/frameworks/<name>.js` has the framework's command, its oldest supported versions, and the scenario's project.
+- `test/frameworks.test.js` checks that each framework has an export, optional peer dependencies, tests, and a workflow.
+- The other tests in `test/` cover the core modules and the command, and need no runner. `npm run test:core` runs them alone, and `node --test test/frameworks/<name>.test.js` runs one framework.
 
 `test/package.test.js` packs the real archive with `npm pack`, checks its exact file list, installs it in a temporary consumer, and imports its entry points. Set `PACKAGE_ARCHIVE` to validate an existing archive instead; an empty value packs a fresh one.
 
@@ -56,7 +58,8 @@ Add focused behavioral tests for new or fixed behavior, including errors and edg
 3. Add the descriptor to `src/frameworks/index.js`.
 4. Add the `./<name>` export and the optional peer dependency to `package.json`.
 5. Add `test/frameworks/<name>.js` and `test/frameworks/<name>.test.js`, and list the new files in `test/package.test.js`.
-6. Add a demo in `demos/<name>/`, and document the framework in the README and `docs/`.
+6. Copy `.github/workflows/test-mocha.yml` to `test-<name>.yml`, and change its names.
+7. Add a demo in `demos/<name>/`, and document the framework in the README and `docs/`.
 
 ## Benchmarks
 
