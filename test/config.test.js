@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import path from "node:path";
 import { after, test } from "node:test";
-import { Configuration, DEFAULT_DIR } from "../src/config.js";
-import { FrontrunError } from "../src/log.js";
+import { Configuration, DEFAULT_DIR } from "../src/core/config.js";
+import { FrontrunError } from "../src/core/log.js";
 import { cleanup, fixture } from "./helpers.js";
 
 after(cleanup);

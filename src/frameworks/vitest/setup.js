@@ -4,7 +4,7 @@ import path from "node:path";
 import { afterAll, afterEach, beforeEach, expect, inject } from "vitest";
 
 const require = createRequire(import.meta.url);
-const { tracker } = require("../recorder.cjs");
+const { tracker } = require("../../core/recorder.cjs");
 // The plugin provides the settings under "frontrun.recorder", and an empty value when the run does not record.
 const provided = /** @type {(key: string) => string | undefined} */ (/** @type {unknown} */ (inject))("frontrun.recorder");
 const current = tracker(provided === undefined ? process.env.FRONTRUN_RECORDER : provided);

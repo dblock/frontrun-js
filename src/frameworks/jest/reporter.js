@@ -1,6 +1,6 @@
-import { addResult } from "../run.js";
+import { addResult } from "../../core/run.js";
 import { state } from "./sequencer.js";
-/** @import { Result } from "../store.js" */
+/** @import { Result } from "../../core/store.js" */
 
 /** Saves the results and coverage of a Jest run. */
 export default class FrontrunReporter {

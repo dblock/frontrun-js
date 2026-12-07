@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
 import path from "node:path";
-import { Session } from "../session.js";
+import { Session } from "../../core/session.js";
 
 const STATE = Symbol.for("frontrun.jest");
 
@@ -82,7 +82,6 @@ export default class FrontrunSequencer {
       full: !filtered(config),
       conflict: config.collectCoverage && config.coverageProvider === "v8" ? "Jest's V8 coverage is on" : undefined,
       seed: config.seed,
-      runner: "Jest",
     });
     state().session = session;
     if (!session) return sorted;

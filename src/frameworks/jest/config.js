@@ -1,8 +1,8 @@
 import { fileURLToPath } from "node:url";
 
-const SETUP = fileURLToPath(new URL("jest/setup.cjs", import.meta.url));
-const SEQUENCER = fileURLToPath(new URL("jest/sequencer.js", import.meta.url));
-const REPORTER = fileURLToPath(new URL("jest/reporter.js", import.meta.url));
+const SETUP = fileURLToPath(new URL("setup.cjs", import.meta.url));
+const SEQUENCER = fileURLToPath(new URL("sequencer.js", import.meta.url));
+const REPORTER = fileURLToPath(new URL("reporter.js", import.meta.url));
 
 /** @typedef {{ setupFilesAfterEnv?: string[], testSequencer?: string, reporters?: unknown[], [key: string]: unknown }} JestConfig */
 

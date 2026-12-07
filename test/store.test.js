@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { after, test } from "node:test";
-import { FORMAT, HISTORY_SIZE, Store } from "../src/store.js";
+import { FORMAT, HISTORY_SIZE, Store } from "../src/core/store.js";
 import { cleanup, fixture } from "./helpers.js";
 
 after(cleanup);

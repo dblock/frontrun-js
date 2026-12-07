@@ -8,7 +8,7 @@ import { cleanup, fixture } from "./helpers.js";
 after(cleanup);
 
 const require = createRequire(import.meta.url);
-const { alignLines, decodeMappings, executedSegments, mergeLines, readSourceMap, toObject, toPath, tracker } = require("../src/recorder.cjs");
+const { alignLines, decodeMappings, executedSegments, mergeLines, readSourceMap, toObject, toPath, tracker } = require("../src/core/recorder.cjs");
 
 test("turns script URLs into paths", () => {
   const file = path.resolve("/tmp/a.js");

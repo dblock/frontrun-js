@@ -1,19 +1,14 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { frameworks } from "../frameworks/index.js";
 import { findFiles, GlobList } from "./glob.js";
 import { FrontrunError } from "./log.js";
 
-export const FRAMEWORKS = ["vitest", "jest", "mocha"];
+export const FRAMEWORKS = /** @type {Framework[]} */ (Object.keys(frameworks));
 export const SCOPES = ["likely", "affected"];
 const KEYS = ["dir", "record", "failed_runs", "ignore", "full_run", "framework", "test_files"];
 const TRUE_VALUES = ["1", "true", "yes", "on"];
 const FALSE_VALUES = ["0", "false", "no", "off"];
-const EXTENSIONS = "{js,mjs,cjs,jsx,ts,mts,cts,tsx}";
-export const DEFAULT_TEST_FILES = {
-  vitest: [`**/*.{test,spec}.${EXTENSIONS}`],
-  jest: [`**/__tests__/**/*.${EXTENSIONS}`, `**/*.{test,spec}.${EXTENSIONS}`],
-  mocha: [`**/*.{test,spec}.${EXTENSIONS}`],
-};
 export const DEFAULT_IGNORE = ["**/*.md", "docs/**/*"];
 export const DEFAULT_FILE = "frontrun.config.json";
 export const DEFAULT_DIR = "node_modules/.cache/frontrun";
@@ -30,14 +25,10 @@ export const DEFAULT_FULL_RUN = [
   ".babelrc*",
   "babel.config.*",
   "tsconfig*.json",
-  "vite.config.*",
-  "vitest.config.*",
-  "vitest.workspace.*",
-  "jest.config.*",
-  ".mocharc*",
+  ...FRAMEWORKS.flatMap((name) => frameworks[name].configFiles),
 ];
 
-/** @typedef {"vitest" | "jest" | "mocha"} Framework */
+/** @typedef {import("../frameworks/index.js").Framework} Framework */
 /** @typedef {"likely" | "affected"} Scope */
 
 /** Settings from `frontrun.config.json` and the environment. */
@@ -142,7 +133,7 @@ export class Configuration {
         this.fullRun = globs(value, "full_run");
         break;
       case "framework":
-        if (value !== null && !FRAMEWORKS.includes(/** @type {string} */ (value))) {
+        if (value !== null && !FRAMEWORKS.includes(/** @type {Framework} */ (value))) {
           throw new FrontrunError(`framework must be ${FRAMEWORKS.join(", ")}, not ${JSON.stringify(value)}.`);
         }
         this.framework = value === null ? undefined : /** @type {Framework} */ (value);
@@ -157,7 +148,7 @@ export class Configuration {
    * @param {Framework | undefined} [framework]
    */
   testFiles(framework = this.framework) {
-    return this.testFileGlobs ?? new GlobList(framework ? DEFAULT_TEST_FILES[framework] : []);
+    return this.testFileGlobs ?? new GlobList(framework ? frameworks[framework].testFiles : []);
   }
 
   /** The absolute path of the data directory. */
@@ -182,7 +173,7 @@ export class Configuration {
    */
   detectFramework(recorded) {
     if (this.framework) return this.framework;
-    if (recorded && FRAMEWORKS.includes(recorded)) return /** @type {Framework} */ (recorded);
+    if (recorded && FRAMEWORKS.includes(/** @type {Framework} */ (recorded))) return /** @type {Framework} */ (recorded);
     /** @type {Record<string, Record<string, string>>} */
     let pkg;
     try {
@@ -191,7 +182,7 @@ export class Configuration {
       return undefined;
     }
     const dependencies = { ...pkg.dependencies, ...pkg.devDependencies, ...pkg.peerDependencies };
-    return /** @type {Framework | undefined} */ (FRAMEWORKS.find((name) => name in dependencies));
+    return FRAMEWORKS.find((name) => frameworks[name].packages.some((dependency) => dependency in dependencies));
   }
 
   /** @param {string} file */

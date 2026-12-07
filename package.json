@@ -9,19 +9,19 @@
       "default": "./src/index.js"
     },
     "./vitest": {
-      "types": "./types/vitest.d.ts",
-      "default": "./src/vitest.js"
+      "types": "./types/frameworks/vitest/plugin.d.ts",
+      "default": "./src/frameworks/vitest/plugin.js"
     },
     "./jest": {
-      "types": "./types/jest.d.ts",
-      "default": "./src/jest.js"
+      "types": "./types/frameworks/jest/config.d.ts",
+      "default": "./src/frameworks/jest/config.js"
     },
-    "./jest/sequencer": "./src/jest/sequencer.js",
-    "./jest/reporter": "./src/jest/reporter.js",
-    "./jest/setup": "./src/jest/setup.cjs",
+    "./jest/sequencer": "./src/frameworks/jest/sequencer.js",
+    "./jest/reporter": "./src/frameworks/jest/reporter.js",
+    "./jest/setup": "./src/frameworks/jest/setup.cjs",
     "./mocha": {
-      "types": "./types/mocha.d.ts",
-      "default": "./src/mocha.js"
+      "types": "./types/frameworks/mocha/hooks.d.ts",
+      "default": "./src/frameworks/mocha/hooks.js"
     },
     "./package.json": "./package.json"
   },
