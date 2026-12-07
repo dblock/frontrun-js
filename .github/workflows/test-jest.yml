@@ -1,0 +1,20 @@
+name: Test Jest
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  jest:
+    name: Jest
+    uses: ./.github/workflows/test-framework.yml
+    with:
+      framework: jest

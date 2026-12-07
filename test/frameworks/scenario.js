@@ -1,10 +1,8 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { after, describe, test } from "node:test";
-import { cleanup, commitAll, data, fixture, frontrun, RUNNERS, runTests, write } from "./helpers.js";
-
-after(cleanup);
+import { describe, test } from "node:test";
+import { commitAll, data, fixture, frontrun, runTests, write } from "../helpers.js";
 
 const MATH = "function add(a, b) {\n  return a + b;\n}\n\nfunction sub(a, b) {\n  return a - b;\n}\n";
 const CHANGED = MATH.replace("a - b", "a - b + 0");
@@ -22,15 +20,19 @@ function order(output, names) {
   return names.filter((name) => output.includes(name)).sort((a, b) => output.indexOf(a) - output.indexOf(b));
 }
 
-// Every framework in the registry runs the same scenario, with the project in its test/frameworks/<name>.js.
-for (const [runner, setup] of Object.entries(RUNNERS)) {
-  describe(runner, { concurrency: false }, () => {
+/**
+ * The scenario that every framework runs: record, change a line, select, fail, disable, and add a file.
+ * @param {string} runner The framework's name in the registry.
+ * @param {import("../helpers.js").Runner} setup The framework's test/frameworks/<name>.js.
+ */
+export function scenario(runner, setup) {
+  describe(`${runner} scenario`, { concurrency: false }, () => {
     const dir = fixture({ ...setup.files, "src/math.js": setup.math(MATH) }, { link: [runner] });
     /**
      * @param {NodeJS.ProcessEnv} [env]
      * @param {string[]} [args]
      */
-    const run = (env = {}, args = []) => runTests(runner, dir, [...setup.args, ...args], env);
+    const run = (env = {}, args = []) => runTests(setup.command, dir, [...setup.args, ...args], env);
 
     test("records coverage and history on a clean tree", () => {
       const result = run();

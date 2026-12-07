@@ -2,8 +2,12 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import { after, describe, test } from "node:test";
 import { BAD_CONFIG, cleanup, data, fixture, ROOT, runTests, write } from "../helpers.js";
+import setup from "./mocha.js";
+import { scenario } from "./scenario.js";
 
 after(cleanup);
+
+scenario("mocha", setup);
 
 describe("mocha", { concurrency: false }, () => {
   const dir = fixture(
@@ -20,7 +24,7 @@ describe("mocha", { concurrency: false }, () => {
    * @param {string[]} args
    * @param {NodeJS.ProcessEnv} [env]
    */
-  const run = (args, env) => runTests("mocha", dir, args, env);
+  const run = (args, env) => runTests(setup.command, dir, args, env);
 
   test("does not record a run with grep", () => {
     const result = run(["--grep", "adds"]);

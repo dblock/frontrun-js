@@ -3,8 +3,12 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { after, describe, test } from "node:test";
 import { BAD_CONFIG, cleanup, commitAll, data, fixture, ROOT, runTests, write } from "../helpers.js";
+import setup from "./vitest.js";
+import { scenario } from "./scenario.js";
 
 after(cleanup);
+
+scenario("vitest", setup);
 
 const VITEST_MAJOR = Number(JSON.parse(readFileSync(path.join(ROOT, "node_modules", "vitest", "package.json"), "utf8")).version.split(".")[0]);
 
@@ -31,7 +35,7 @@ describe("vitest", { concurrency: false }, () => {
     { link: ["vitest"] },
   );
   /** @param {string[]} args */
-  const run = (args) => runTests("vitest", dir, args);
+  const run = (args) => runTests(setup.command, dir, args);
 
   test("does not record a partial run", () => {
     const named = run(["-t", "adds"]);

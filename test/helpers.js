@@ -3,25 +3,20 @@ import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
-import { frameworks } from "../src/frameworks/index.js";
 
 export const ROOT = path.resolve(import.meta.dirname, "..");
 export const BIN = path.join(ROOT, "bin", "frontrun.js");
 export const BAD_CONFIG = { "frontrun.config.json": "[]" };
 
 /**
- * How the tests run a framework.
+ * How the tests run a framework, from its test/frameworks/<name>.js.
  * @typedef {object} Runner
  * @property {string[]} command The arguments that start the runner with Node.js.
  * @property {Record<string, string>} files The project of the shared scenario.
  * @property {(source: string) => string} math Makes the scenario's source file a module.
+ * @property {string[]} oldest The oldest supported versions of its packages, as npm install takes them.
  * @property {string[]} args The arguments of the shared scenario.
  */
-
-/** Each framework in the registry, with what test/frameworks/<name>.js says about running it. */
-export const RUNNERS = /** @type {Record<string, Runner>} */ (
-  Object.fromEntries(await Promise.all(Object.keys(frameworks).map(async (name) => [name, (await import(`./frameworks/${name}.js`)).default])))
-);
 
 /** @type {string[]} */
 const created = [];
@@ -104,13 +99,13 @@ export function node(dir, args, env = {}) {
 
 /**
  * Runs a test runner in a fixture.
- * @param {string} runner
+ * @param {string[]} command The arguments that start the runner with Node.js.
  * @param {string} dir
  * @param {string[]} [args]
  * @param {NodeJS.ProcessEnv} [env]
  */
-export function runTests(runner, dir, args = [], env = {}) {
-  return node(dir, [...RUNNERS[runner].command, ...args], env);
+export function runTests(command, dir, args = [], env = {}) {
+  return node(dir, [...command, ...args], env);
 }
 
 /**
