@@ -1,0 +1,46 @@
+# Contributing
+
+Read [Design](DESIGN.md) and [Automated Contributor Instructions](AGENTS.md) before changing code.
+
+## Setup and Validation
+
+Use Node.js `26.14.0` from `.nvmrc` and npm for development. The package supports Node.js 22.12 or newer. Documentation spelling tools require a newer Node.js, so run lint on the development version. Verify and prefer current stable releases when selecting or updating dependencies, tools, and GitHub Actions, while keeping the package runtime floor separate from development tool requirements.
+
+```sh
+npm ci
+npm test
+npm run lint
+npm run test:coverage
+npm run package:check
+```
+
+Run `npm test` and `npm run lint` before every push, including PR updates. `npm test` already includes the packed-consumer suite; `npm run package:check` runs that suite alone.
+
+`npm run lint` runs three checks:
+
+- `npm run lint:code` lints source and JavaScript examples in Markdown with ESLint.
+- `npm run lint:types` type-checks the source and its JSDoc annotations with `tsc --checkJs`.
+- `npm run lint:markdown` checks Markdown structure, links, title-case headings, single-line paragraphs, and US English spelling with software terms and the reviewed `.spellcheck.txt`. Fix typos rather than adding them to the vocabulary.
+
+Keep Markdown paragraphs on one source line. Use title case for Markdown headings and for YAML workflow, job, and step display names, preserving proper names, acronyms, identifiers, and expressions. YAML display names are a convention without a checker.
+
+Test, Lint, and Package are separate GitHub Actions workflows with least-privilege permissions, npm caching, and a concurrency group that cancels superseded pull request runs. The Test matrix uses one `matrix.entry` array of explicit inline combinations, without `include` or `exclude`, and covers the supported Node.js floor and current releases. A coverage job reports to Coveralls. Package validates the packed consumer on Linux and macOS. No Danger checks are configured.
+
+## Tests
+
+Tests live in `test/` and use `node --test`. `test/package.test.js` packs the real archive with `npm pack`, checks its exact file list, installs it in a temporary consumer, and imports its entry points. Set `PACKAGE_ARCHIVE` to validate an existing archive instead; an empty value packs a fresh one.
+
+Add focused behavioral tests for new or fixed behavior, including errors and edge cases, and prefer real runner subprocesses and installed-consumer fixtures over mocks. Aim for coverage close to 100% of runtime code, inspect line and branch coverage with `npm run test:coverage`, and report gaps rather than adding trivial assertions or excluding real code.
+
+## Pull Requests
+
+- Work on a `<username>/<topic>` topic branch, such as `dblock/implementation`, in the main checkout. Use a sibling worktree only for work that runs in parallel.
+- Split multiple changes into small stacked PRs, each targeting the branch below it, and register stacks with `gh stack link`.
+- Keep each PR to one coherent commit relative to its base. Amend task-owned branches and push with `--force-with-lease`. Never force-push `master`.
+- PRs are merged with rebase merges only. Do not merge without approval.
+- Update affected documentation.
+- Add a changelog entry for features, improvements, and fixes, but not minor typos, as `- [#123](https://github.com/dblock/frontrun-js/pull/123): Description - [@username](https://github.com/username).`, above `- Your contribution here.` in the Next section, oldest first. Verify the PR number after opening and correct the entry if needed.
+- Features increment the minor version in the same PR, resetting patch while in `0.x`; keep an unreleased version unchanged. Synchronize `package.json` and `package-lock.json`.
+- Use closing issue references, include an AI co-author trailer in AI-assisted commits, and disclose AI authorship in AI-written PR descriptions and comments.
+
+See [Releasing](RELEASING.md).
