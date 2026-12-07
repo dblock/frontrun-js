@@ -1,0 +1,10 @@
+// Sales tax at a fixed rate, rounded to the cent.
+export class Tax {
+  constructor(rate) {
+    this.rate = rate;
+  }
+
+  amount(total) {
+    return Math.round(total * this.rate);
+  }
+}

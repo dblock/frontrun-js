@@ -1,0 +1,4 @@
+{
+  "require": ["frontrun/mocha"],
+  "spec": ["test/**/*.test.js"]
+}

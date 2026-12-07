@@ -57,6 +57,12 @@ Add focused behavioral tests for new or fixed behavior, including errors and edg
 
 It measures reading the coverage map, indexing it, loading a plan with `git diff`, ordering test files, aligning lines without a source map, and `frontrun list`. To compare a change, run `npm run bench` on the base and on the change on the same idle machine, several times each, and compare medians.
 
+## Demos
+
+`demos/` has a demo for each runner: a small shop with ten tests. Each demo installs Frontrun from the checkout through a `file:../..` dependency with `install-links=true`, so that Frontrun resolves the demo's own runner. See the [demos](demos/README.md) for the steps.
+
+Each demo's `demo.gif` and `demo.mp4` are recorded with [VHS](https://github.com/charmbracelet/vhs) from its `demo.tape`. When a change alters the demo output, commit it, run `vhs demo.tape` in each demo's folder, and update the output in the demo's README. Frontrun treats an uncommitted recording as a changed file, so record from a clean tree.
+
 ## Pull Requests
 
 - Work on a `<username>/<topic>` topic branch, such as `dblock/implementation`, in the main checkout. Use a sibling worktree only for work that runs in parallel.

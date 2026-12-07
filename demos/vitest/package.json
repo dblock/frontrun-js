@@ -1,0 +1,12 @@
+{
+  "name": "frontrun-demo-vitest",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "frontrun": "file:../..",
+    "vitest": "^5.1.2"
+  }
+}

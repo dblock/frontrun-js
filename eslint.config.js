@@ -14,6 +14,19 @@ export default [
     },
   },
   {
+    files: ["demos/jest/**/*.js"],
+    languageOptions: {
+      sourceType: "commonjs",
+      globals: { ...globals.node, ...globals.jest },
+    },
+  },
+  {
+    files: ["demos/mocha/**/*.js"],
+    languageOptions: {
+      globals: { ...globals.node, ...globals.mocha },
+    },
+  },
+  {
     files: ["**/*.md"],
     plugins: { markdown },
     processor: "markdown/markdown",
