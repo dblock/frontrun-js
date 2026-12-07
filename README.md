@@ -4,7 +4,7 @@
 
 [![npm](https://img.shields.io/npm/v/frontrun.svg)](https://www.npmjs.com/package/frontrun) [![Test](https://github.com/dblock/frontrun-js/actions/workflows/test.yml/badge.svg)](https://github.com/dblock/frontrun-js/actions/workflows/test.yml) [![Lint](https://github.com/dblock/frontrun-js/actions/workflows/lint.yml/badge.svg)](https://github.com/dblock/frontrun-js/actions/workflows/lint.yml) [![Package](https://github.com/dblock/frontrun-js/actions/workflows/package.yml/badge.svg)](https://github.com/dblock/frontrun-js/actions/workflows/package.yml) [![Coverage Status](https://coveralls.io/repos/github/dblock/frontrun-js/badge.svg?branch=master)](https://coveralls.io/github/dblock/frontrun-js?branch=master)
 
-[Run the JavaScript tests most likely to fail](https://code.dblock.org/2026/12/06/run-the-tests-most-likely-to-fail.html) first, based on the code you changed and the tests that failed last time. For RSpec and Minitest, see [Frontrun for Ruby](https://github.com/dblock/frontrun).
+[Run the JavaScript tests most likely to fail](https://code.dblock.org/2026/12/06/run-the-tests-most-likely-to-fail.html) first, based on the code you changed and the tests that failed last time. For RSpec and Minitest, see [Frontrun for Ruby](https://github.com/dblock/frontrun-rb).
 
 Frontrun drops into Vitest, Jest, and Mocha. Add the package, add it to your runner's configuration, and keep running your tests as before. There is no separate step to build a coverage map, no command that picks the tests, and no service. Each normal run records what the next one needs.
 
