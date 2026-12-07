@@ -8,10 +8,29 @@
       "types": "./types/index.d.ts",
       "default": "./src/index.js"
     },
+    "./vitest": {
+      "types": "./types/vitest.d.ts",
+      "default": "./src/vitest.js"
+    },
+    "./jest": {
+      "types": "./types/jest.d.ts",
+      "default": "./src/jest.js"
+    },
+    "./jest/sequencer": "./src/jest/sequencer.js",
+    "./jest/reporter": "./src/jest/reporter.js",
+    "./jest/setup": "./src/jest/setup.cjs",
+    "./mocha": {
+      "types": "./types/mocha.d.ts",
+      "default": "./src/mocha.js"
+    },
     "./package.json": "./package.json"
   },
   "types": "./types/index.d.ts",
+  "bin": {
+    "frontrun": "bin/frontrun.js"
+  },
   "files": [
+    "bin/",
     "src/",
     "types/",
     "README.md",
@@ -54,8 +73,30 @@
   ],
   "c8": {
     "include": [
-      "src/**/*.js"
+      "bin/**/*.js",
+      "src/**/*.js",
+      "src/**/*.cjs"
     ]
+  },
+  "peerDependencies": {
+    "@jest/test-sequencer": ">=30.0.0 <31",
+    "jest": ">=30.0.0 <31",
+    "mocha": ">=10.0.0 <13",
+    "vitest": ">=3.2.0 <6"
+  },
+  "peerDependenciesMeta": {
+    "@jest/test-sequencer": {
+      "optional": true
+    },
+    "jest": {
+      "optional": true
+    },
+    "mocha": {
+      "optional": true
+    },
+    "vitest": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@cspell/dict-en_us": "^4.4.43",
@@ -71,6 +112,9 @@
     "eslint-plugin-markdown-preferences-paragraph": "^0.3.0",
     "eslint-plugin-prose-spellcheck": "^0.2.0",
     "globals": "^17.15.0",
-    "typescript": "^7.0.2"
+    "jest": "^30.5.2",
+    "mocha": "^12.0.3",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }
