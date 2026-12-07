@@ -56,14 +56,60 @@ after(async () => {
 
 test("archive contains only the published files", () => {
   const files = run("tar", ["-tzf", archive], root).trim().split(/\r?\n/u).sort();
-  assert.deepEqual(files, [
-    "package/CHANGELOG.md",
-    "package/LICENSE",
-    "package/README.md",
-    "package/package.json",
-    "package/src/index.js",
-    "package/types/index.d.ts",
-  ]);
+  assert.deepEqual(
+    files,
+    [
+      "bin/frontrun.js",
+      "CHANGELOG.md",
+      "LICENSE",
+      "package.json",
+      "README.md",
+      "src/changes.js",
+      "src/cli.js",
+      "src/config.js",
+      "src/git.js",
+      "src/glob.js",
+      "src/index.js",
+      "src/jest.js",
+      "src/jest/reporter.js",
+      "src/jest/sequencer.js",
+      "src/jest/setup.cjs",
+      "src/log.js",
+      "src/mocha.js",
+      "src/plan.js",
+      "src/ranker.js",
+      "src/recorder.cjs",
+      "src/run.js",
+      "src/selection.js",
+      "src/session.js",
+      "src/store.js",
+      "src/vitest.js",
+      "src/vitest/setup.js",
+      "types/changes.d.ts",
+      "types/cli.d.ts",
+      "types/config.d.ts",
+      "types/git.d.ts",
+      "types/glob.d.ts",
+      "types/index.d.ts",
+      "types/jest.d.ts",
+      "types/jest/reporter.d.ts",
+      "types/jest/sequencer.d.ts",
+      "types/jest/setup.d.cts",
+      "types/log.d.ts",
+      "types/mocha.d.ts",
+      "types/plan.d.ts",
+      "types/ranker.d.ts",
+      "types/recorder.d.cts",
+      "types/run.d.ts",
+      "types/selection.d.ts",
+      "types/session.d.ts",
+      "types/store.d.ts",
+      "types/vitest.d.ts",
+      "types/vitest/setup.d.ts",
+    ]
+      .map((file) => `package/${file}`)
+      .sort(),
+  );
 });
 
 test("installed archive exposes the entry point and types", async () => {
@@ -75,4 +121,20 @@ test("installed archive exposes the entry point and types", async () => {
   const script = "import { version } from 'frontrun'; console.log(version);";
   assert.equal(run(process.execPath, ["--input-type=module", "-e", script], consumer).trim(), manifest.version);
   await access(join(consumer, "node_modules", "frontrun", manifest.exports["."].types));
+});
+
+// Runs after the test above, which installs the archive. The runners are optional peers, so this
+// checks only what works without them; test/runners.test.js runs each integration with its runner.
+test("installed archive exposes the integrations and the command", async () => {
+  const consumer = join(workspace, "consumer");
+  const script = [
+    "const jest = await import('frontrun/jest');",
+    "const config = jest.default({ testEnvironment: 'node' });",
+    "console.log(config.testSequencer.endsWith('sequencer.js'), config.reporters.length);",
+    "for (const name of ['frontrun/vitest', 'frontrun/jest/sequencer', 'frontrun/jest/reporter', 'frontrun/jest/setup', 'frontrun/mocha']) import.meta.resolve(name);",
+  ].join("\n");
+  assert.equal(run(process.execPath, ["--input-type=module", "-e", script], consumer).trim(), "true 2");
+  const manifest = JSON.parse(await readFile(join(consumer, "node_modules", "frontrun", "package.json"), "utf8"));
+  const bin = join(consumer, "node_modules", "frontrun", manifest.bin.frontrun);
+  assert.equal(run(process.execPath, [bin, "--version"], consumer).trim(), manifest.version);
 });

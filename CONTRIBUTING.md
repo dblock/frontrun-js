@@ -24,11 +24,18 @@ Run `npm test` and `npm run lint` before every push, including PR updates. `npm 
 
 Keep Markdown paragraphs on one source line. Use title case for Markdown headings and for YAML workflow, job, and step display names, preserving proper names, acronyms, identifiers, and expressions. YAML display names are a convention without a checker.
 
-Test, Lint, and Package are separate GitHub Actions workflows with least-privilege permissions, npm caching, and a concurrency group that cancels superseded pull request runs. The Test matrix uses one `matrix.entry` array of explicit inline combinations, without `include` or `exclude`, and covers the supported Node.js floor and current releases. A coverage job reports to Coveralls. Package validates the packed consumer on Linux and macOS. No Danger checks are configured.
+Test, Lint, and Package are separate GitHub Actions workflows with least-privilege permissions, npm caching, and a concurrency group that cancels superseded pull request runs. The Test matrix uses one `matrix.entry` array of explicit inline combinations, without `include` or `exclude`, and covers the supported Node.js floor and current releases. One entry installs the oldest supported Vitest, Jest, and Mocha over the locked versions. A coverage job reports to Coveralls. Package validates the packed consumer on Linux and macOS. No Danger checks are configured.
 
 ## Tests
 
-Tests live in `test/` and use `node --test`. `test/package.test.js` packs the real archive with `npm pack`, checks its exact file list, installs it in a temporary consumer, and imports its entry points. Set `PACKAGE_ARCHIVE` to validate an existing archive instead; an empty value packs a fresh one.
+Tests live in `test/` and use `node --test`.
+
+- `test/helpers.js` creates temporary Git repositories with linked runners and runs Vitest, Jest, Mocha, and the `frontrun` command in subprocesses with a clean environment.
+- `test/runners.test.js` runs the same scenario with each runner: record, change a line, select, fail, disable, and add a file.
+- `test/integrations.test.js` covers each runner's own options, such as filters, `.only`, shards, TypeScript, nested suites, and invalid configuration.
+- The other tests cover the core modules and the command directly.
+
+`test/package.test.js` packs the real archive with `npm pack`, checks its exact file list, installs it in a temporary consumer, and imports its entry points. Set `PACKAGE_ARCHIVE` to validate an existing archive instead; an empty value packs a fresh one.
 
 Add focused behavioral tests for new or fixed behavior, including errors and edge cases, and prefer real runner subprocesses and installed-consumer fixtures over mocks. Aim for coverage close to 100% of runtime code, inspect line and branch coverage with `npm run test:coverage`, and report gaps rather than adding trivial assertions or excluding real code.
 

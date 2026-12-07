@@ -10,5 +10,5 @@
     "types": ["node"],
     "rootDir": "src"
   },
-  "include": ["src/**/*.js"]
+  "include": ["src/**/*.js", "src/**/*.cjs"]
 }

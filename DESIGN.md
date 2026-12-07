@@ -16,3 +16,49 @@ Frontrun orders and selects tests inside a project's own Vitest, Jest, or Mocha 
 ## Runtime
 
 Frontrun supports Node.js 22.12 or newer, the floor of the newest supported Vitest and Mocha. It has no runtime dependencies beyond Node.js and Git. Vitest, Jest, and Mocha are optional peer dependencies.
+
+## Data
+
+Frontrun keeps its data in `node_modules/.cache/frontrun` by default, where tools already keep caches and Git already ignores it.
+
+- `baseline.json` has the commit, framework, Node.js version, time, and data format of the last recorded run.
+- `coverage.json.gz` maps each test to the lines it ran, by file.
+- `history.json` keeps each test's file, recent results, and duration. A test that ran in a complete run and is gone is removed.
+
+A test's key is its file, relative to the root, and its suite and test titles, joined with ` > `, such as `test/add.test.js > add > adds`. The key is the same in every runner, so the command needs no runner to read the data.
+
+## Recording
+
+The recorder uses V8's precise coverage through `node:inspector` in each worker thread or process, and takes the counts after each test. What ran before the first test or between tests, such as module loading and hooks, belongs to every test of the file. Each worker writes a shard per test file, and the main process merges them when the run ends.
+
+When `NODE_V8_COVERAGE` is set, as by `c8`, the recorder also writes its raw coverage there, so that taking counts does not hide them from `c8`. Jest's own V8 coverage resets the same counters, so Frontrun does not record while it is on.
+
+V8 reports byte offsets in the script that ran. The recorder maps them to lines of the file on disk through the script's source map when it has one, and otherwise by aligning the script's lines with the file's, with a bounded diff, for transforms that keep most lines and give no map, as Vitest's does. An unmatched line maps to every line of its gap, so a test can cover more lines than it ran, never fewer.
+
+Only a full run of a clean working tree records, and it saves the coverage only when every expected test file ran, every test passed, and HEAD did not move. A filtered run, such as with `-t`, `--grep`, `--shard`, `.only`, or `FRONTRUN_ONLY`, saves only results. Recording only clean trees means the coverage always matches a commit that Git can diff against.
+
+## Changes and Ranking
+
+Frontrun diffs the working tree against the baseline commit with `git diff -U0`, and fetches the commit when it is missing. A changed line maps to the tests that ran it, and an added line maps to the tests that ran the line before or after it. A change of only blank or comment lines maps to nothing. A change that maps to no test, a new source file, a file that matches `full_run`, or a missing or unusable baseline makes `FRONTRUN_ONLY` run every test.
+
+Each test gets a tier, then a tiebreak.
+
+1. It covers a changed line and failed recently.
+2. It is in a new or changed test file.
+3. It covers a changed line.
+4. It failed recently.
+5. It has no reason to run early.
+
+Within a tier, tests run in a stable pseudo-random order, a CRC-32 of the run's seed and the test's key. A test file ranks by its best test. `likely` selects tiers 1 to 4, and `affected` selects tiers 1 to 3.
+
+## Integrations
+
+Vitest and Jest run test files in parallel workers, so Frontrun orders and selects files, through a Vitest plugin and sequencer and a Jest sequencer. Each adds a setup file that records in the workers, and a reporter that saves results in the main process. Vitest 3 starts workers with the environment it had before sorting, so the Vitest plugin passes the recorder's settings to workers with `provide` and `inject`. Jest's sequencer receives the global configuration only from Jest 30, and Frontrun needs it to tell a full run from a filtered one, so Jest 29 is not supported. The Vitest plugin wraps a custom sequencer, and the Jest helper keeps existing reporters and setup files.
+
+Mocha runs tests in one process, so Frontrun orders and filters the root suite before it runs, through root hooks. Mocha's `--parallel` mode loads root hooks only in workers, so Frontrun does nothing there.
+
+Runners mark partial runs differently. Vitest 5 keeps `.only` as a flag on the test module, and Vitest 3 and 4 keep no trace of it. Jest reports tests excluded by `.only` as pending, like skipped tests, and keeps the flag only in jest-circus's internal state, so the setup file reads that state and treats its absence as no `.only`. Mocha exposes `hasOnly()` on the root suite.
+
+## Libraries
+
+Frontrun has no runtime dependencies. Glob matching, source map decoding, and line alignment are small enough to keep in the package, which keeps installation light and avoids version conflicts with the projects that use it. It uses Node.js for the rest: `node:util`'s `parseArgs` for the command, and `node:zlib` for the coverage file and the CRC-32 tiebreak.
