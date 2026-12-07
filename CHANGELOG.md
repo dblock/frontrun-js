@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (Next)
+## 0.1.0 (2026/12/07)
 
 - [#2](https://github.com/dblock/frontrun-js/pull/2): Order and select Vitest, Jest, and Mocha tests by changed lines and recent failures, and add the `frontrun` command - [@dblock](https://github.com/dblock).
 - [#4](https://github.com/dblock/frontrun-js/pull/4): Release with npm-package-release through npm Trusted Publishing - [@dblock](https://github.com/dblock).
@@ -11,4 +11,3 @@
 - [#9](https://github.com/dblock/frontrun-js/pull/9): Move coverage and benchmarks into their own GitHub Actions workflows - [@dblock](https://github.com/dblock).
 - [#10](https://github.com/dblock/frontrun-js/pull/10): Move each test framework into its own folder in `src/frameworks/` - [@dblock](https://github.com/dblock).
 - [#11](https://github.com/dblock/frontrun-js/pull/11): Test each framework in its own file and workflow - [@dblock](https://github.com/dblock).
-- Your contribution here.
