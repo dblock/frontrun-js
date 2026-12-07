@@ -3,4 +3,5 @@
 ## 0.1.0 (Next)
 
 - [#2](https://github.com/dblock/frontrun-js/pull/2): Order and select Vitest, Jest, and Mocha tests by changed lines and recent failures, and add the `frontrun` command - [@dblock](https://github.com/dblock).
+- [#4](https://github.com/dblock/frontrun-js/pull/4): Release with npm-package-release through npm Trusted Publishing - [@dblock](https://github.com/dblock).
 - Your contribution here.

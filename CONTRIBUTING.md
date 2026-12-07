@@ -24,7 +24,7 @@ Run `npm test` and `npm run lint` before every push, including PR updates. `npm 
 
 Keep Markdown paragraphs on one source line. Use title case for Markdown headings and for YAML workflow, job, and step display names, preserving proper names, acronyms, identifiers, and expressions. YAML display names are a convention without a checker.
 
-Test, Lint, and Package are separate GitHub Actions workflows with least-privilege permissions, npm caching, and a concurrency group that cancels superseded pull request runs. The Test matrix uses one `matrix.entry` array of explicit inline combinations, without `include` or `exclude`, and covers the supported Node.js floor and current releases. One entry installs the oldest supported Vitest, Jest, and Mocha over the locked versions. A coverage job reports to Coveralls. Package validates the packed consumer on Linux and macOS. No Danger checks are configured.
+Test, Lint, and Package are separate GitHub Actions workflows with least-privilege permissions, npm caching, and a concurrency group that cancels superseded pull request runs. The Test matrix uses one `matrix.entry` array of explicit inline combinations, without `include` or `exclude`, and covers the supported Node.js floor and current releases. One entry installs the oldest supported Vitest, Jest, and Mocha over the locked versions. A coverage job reports to Coveralls. Package validates the packed consumer on Linux and macOS. The packed-consumer test lists the archive with `tar` instead of parsing `npm pack --json`, whose output differs between npm 11 and the release workflow's npm 12. No Danger checks are configured.
 
 ## Tests
 
@@ -36,6 +36,8 @@ Tests live in `test/` and use `node --test`.
 - The other tests cover the core modules and the command directly.
 
 `test/package.test.js` packs the real archive with `npm pack`, checks its exact file list, installs it in a temporary consumer, and imports its entry points. Set `PACKAGE_ARCHIVE` to validate an existing archive instead; an empty value packs a fresh one.
+
+`test/release.test.js` runs `createReleaseWorkflow` from `npr.config.js` with npm-package-release's simulated registry and release host against a local Git remote, without publishing. It skips below that tool's Node.js minimum, 22.14.
 
 Add focused behavioral tests for new or fixed behavior, including errors and edge cases, and prefer real runner subprocesses and installed-consumer fixtures over mocks. Aim for coverage close to 100% of runtime code, inspect line and branch coverage with `npm run test:coverage`, and report gaps rather than adding trivial assertions or excluding real code.
 
