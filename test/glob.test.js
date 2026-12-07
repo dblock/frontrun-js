@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { after, test } from "node:test";
-import { findFiles, GlobList, globToRegExp } from "../src/glob.js";
+import { findFiles, GlobList, globToRegExp } from "../src/core/glob.js";
 import { cleanup, fixture } from "./helpers.js";
 
 after(cleanup);

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { after, test } from "node:test";
 import { main, USAGE } from "../src/cli.js";
-import { Store } from "../src/store.js";
+import { Store } from "../src/core/store.js";
 import { cleanup, fixture, frontrun, git, write } from "./helpers.js";
 
 after(cleanup);

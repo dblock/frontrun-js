@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { rmSync } from "node:fs";
 import path from "node:path";
 import { after, test } from "node:test";
-import { CoverageIndex } from "../src/changes.js";
-import { Configuration } from "../src/config.js";
-import { Git } from "../src/git.js";
-import { Plan } from "../src/plan.js";
-import { compareKeys, REASONS } from "../src/ranker.js";
-import { Selection } from "../src/selection.js";
-import { Store } from "../src/store.js";
+import { CoverageIndex } from "../src/core/changes.js";
+import { Configuration } from "../src/core/config.js";
+import { Git } from "../src/core/git.js";
+import { Plan } from "../src/core/plan.js";
+import { compareKeys, REASONS } from "../src/core/ranker.js";
+import { Selection } from "../src/core/selection.js";
+import { Store } from "../src/core/store.js";
 import { cleanup, fixture, git, write } from "./helpers.js";
 
 after(cleanup);
@@ -23,7 +23,7 @@ const COVERAGE = {
 /**
  * A repository with a baseline, then the given changes.
  * @param {Record<string, string>} changes
- * @param {{ history?: Map<string, import("../src/store.js").Result>, files?: Record<string, string> }} [options]
+ * @param {{ history?: Map<string, import("../src/core/store.js").Result>, files?: Record<string, string> }} [options]
  */
 function plan(changes = {}, { history, files = {} } = {}) {
   const root = fixture({ "package.json": "{}", "src/math.js": SOURCE, "test/add.test.js": "", "test/sub.test.js": "", "test/other.test.js": "", ...files });

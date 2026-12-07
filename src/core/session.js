@@ -1,3 +1,4 @@
+import { frameworks } from "../frameworks/index.js";
 import { Configuration } from "./config.js";
 import { FrontrunError, warnOnce } from "./log.js";
 import { Plan } from "./plan.js";
@@ -6,27 +7,33 @@ import { orderFiles, Run } from "./run.js";
 /** @import { Coverage, Result } from "./store.js" */
 
 /**
- * One test run of a file-level runner such as Vitest or Jest: the configuration, the order of its test files, and the run that records it.
+ * Loads the configuration of a run. Returns undefined when Frontrun is disabled, and after a warning when it is misconfigured, so that the runner keeps its own order.
+ * @param {{ framework: Framework, root: string }} options
+ */
+export function loadConfiguration({ framework, root }) {
+  try {
+    const config = Configuration.load({ root });
+    return config.enabled ? config : undefined;
+  } catch (error) {
+    if (!(error instanceof FrontrunError)) throw error;
+    warnOnce(`${error.message} Keeping ${frameworks[framework].title}'s order.`);
+    return undefined;
+  }
+}
+
+/**
+ * One test run of a runner that orders test files, such as Vitest or Jest: the configuration, the order of its test files, and the run that records it.
  */
 export class Session {
   /**
    * Orders and selects test files. Returns undefined, after a warning, when Frontrun is disabled or misconfigured.
-   * @param {{ framework: Framework, root: string, files: string[], all: string[], full: boolean, conflict?: string, seed?: number | string, runner: string }} options Files are absolute paths in the runner's order; all is every test file the runner would run without filters.
+   * @param {{ framework: Framework, root: string, files: string[], all: string[], full: boolean, conflict?: string, seed?: number | string }} options Files are absolute paths in the runner's order; all is every test file the runner would run without filters.
    */
-  static start({ framework, root, files, all, full, conflict, seed, runner }) {
-    try {
-      const config = Configuration.load({ root });
-      if (!config.enabled) {
-        delete process.env.FRONTRUN_RECORDER;
-        return undefined;
-      }
-      return new Session({ config, framework, files, all, full, conflict, seed });
-    } catch (error) {
-      if (!(error instanceof FrontrunError)) throw error;
-      delete process.env.FRONTRUN_RECORDER;
-      warnOnce(`${error.message} Keeping ${runner}'s order.`);
-      return undefined;
-    }
+  static start({ framework, root, files, all, full, conflict, seed }) {
+    const config = loadConfiguration({ framework, root });
+    if (config) return new Session({ config, framework, files, all, full, conflict, seed });
+    delete process.env.FRONTRUN_RECORDER;
+    return undefined;
   }
 
   /**

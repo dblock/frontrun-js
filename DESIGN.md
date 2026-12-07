@@ -53,9 +53,13 @@ Within a tier, tests run in a stable pseudo-random order, a CRC-32 of the run's 
 
 ## Integrations
 
+The core in `src/core/` knows no runner. Each framework has a folder in `src/frameworks/` with a descriptor of plain data: its title, its packages, its default test files, and its configuration files. The configuration reads the descriptors from `src/frameworks/index.js`. Descriptors import no runner, so the `frontrun` command works whichever runner is installed.
+
+The core has two kinds of session. `Session` orders test files, for runners that run them in workers. `TestSession` orders individual tests, and records them in the same process.
+
 Vitest and Jest run test files in parallel workers, so Frontrun orders and selects files, through a Vitest plugin and sequencer and a Jest sequencer. Each adds a setup file that records in the workers, and a reporter that saves results in the main process. Vitest 3 starts workers with the environment it had before sorting, so the Vitest plugin passes the recorder's settings to workers with `provide` and `inject`. Jest's sequencer receives the global configuration only from Jest 30, and Frontrun needs it to tell a full run from a filtered one, so Jest 29 is not supported. The Vitest plugin wraps a custom sequencer, and the Jest helper keeps existing reporters and setup files.
 
-Mocha runs tests in one process, so Frontrun orders and filters the root suite before it runs, through root hooks. Mocha's `--parallel` mode loads root hooks only in workers, so Frontrun does nothing there.
+Mocha runs tests in one process, so Frontrun orders and filters the root suite before it runs, through root hooks that report each test to a `TestSession`. Mocha's `--parallel` mode loads root hooks only in workers, so Frontrun does nothing there.
 
 Runners mark partial runs differently. Vitest 5 keeps `.only` as a flag on the test module, and Vitest 3 and 4 keep no trace of it. Jest reports tests excluded by `.only` as pending, like skipped tests, and keeps the flag only in jest-circus's internal state, so the setup file reads that state and treats its absence as no `.only`. Mocha exposes `hasOnly()` on the root suite.
 

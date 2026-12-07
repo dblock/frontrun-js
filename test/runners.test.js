@@ -2,49 +2,13 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { after, describe, test } from "node:test";
-import { cleanup, commitAll, data, fixture, frontrun, ROOT, runTests, write } from "./helpers.js";
+import { cleanup, commitAll, data, fixture, frontrun, RUNNERS, runTests, write } from "./helpers.js";
 
 after(cleanup);
 
 const MATH = "function add(a, b) {\n  return a + b;\n}\n\nfunction sub(a, b) {\n  return a - b;\n}\n";
 const CHANGED = MATH.replace("a - b", "a - b + 0");
 const BROKEN = MATH.replace("a - b", "a + b");
-
-/** @typedef {"vitest" | "jest" | "mocha"} Runner */
-
-/** @type {Record<Runner, { files: Record<string, string>, math: (source: string) => string, args: string[] }>} */
-const SETUPS = {
-  vitest: {
-    files: {
-      "package.json": JSON.stringify({ type: "module", devDependencies: { vitest: "*" } }),
-      "vitest.config.js": 'import frontrun from "frontrun/vitest";\nexport default { plugins: [frontrun()], test: { fileParallelism: false } };\n',
-      "test/add.test.js": 'import { describe, expect, test } from "vitest";\nimport { add } from "../src/math.js";\ndescribe("add", () => {\n  test("adds", () => {\n    expect(add(1, 2)).toBe(3);\n  });\n});\n',
-      "test/sub.test.js": 'import { expect, test } from "vitest";\nimport { sub } from "../src/math.js";\ntest("subtracts", () => {\n  expect(sub(3, 2)).toBe(1);\n});\n',
-    },
-    math: (source) => `${source}\nexport { add, sub };\n`,
-    args: ["--reporter=verbose"],
-  },
-  jest: {
-    files: {
-      "package.json": JSON.stringify({ devDependencies: { jest: "*" } }),
-      "jest.config.js": 'const frontrun = require("frontrun/jest").default;\nmodule.exports = frontrun({ testEnvironment: "node" });\n',
-      "test/add.test.js": 'const { add } = require("../src/math.js");\ndescribe("add", () => {\n  test("adds", () => {\n    expect(add(1, 2)).toBe(3);\n  });\n});\n',
-      "test/sub.test.js": 'const { sub } = require("../src/math.js");\ntest("subtracts", () => {\n  expect(sub(3, 2)).toBe(1);\n});\n',
-    },
-    math: (source) => `${source}\nmodule.exports = { add, sub };\n`,
-    args: ["--verbose"],
-  },
-  mocha: {
-    files: {
-      "package.json": JSON.stringify({ type: "module", devDependencies: { mocha: "*" } }),
-      ".mocharc.json": JSON.stringify({ require: [path.join(ROOT, "src", "mocha.js")], spec: ["test/**/*.test.js"] }),
-      "test/add.test.js": 'import assert from "node:assert";\nimport { add } from "../src/math.js";\ndescribe("add", () => {\n  it("adds", () => {\n    assert.equal(add(1, 2), 3);\n  });\n});\n',
-      "test/sub.test.js": 'import assert from "node:assert";\nimport { sub } from "../src/math.js";\nit("subtracts", () => {\n  assert.equal(sub(3, 2), 1);\n});\n',
-    },
-    math: (source) => `${source}\nexport { add, sub };\n`,
-    args: [],
-  },
-};
 
 const ADD = "test/add.test.js > add > adds";
 const SUB = "test/sub.test.js > subtracts";
@@ -58,8 +22,8 @@ function order(output, names) {
   return names.filter((name) => output.includes(name)).sort((a, b) => output.indexOf(a) - output.indexOf(b));
 }
 
-for (const runner of /** @type {Runner[]} */ (["vitest", "jest", "mocha"])) {
-  const setup = SETUPS[runner];
+// Every framework in the registry runs the same scenario, with the project in its test/frameworks/<name>.js.
+for (const [runner, setup] of Object.entries(RUNNERS)) {
   describe(runner, { concurrency: false }, () => {
     const dir = fixture({ ...setup.files, "src/math.js": setup.math(MATH) }, { link: [runner] });
     /**

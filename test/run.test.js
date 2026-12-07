@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { after, test } from "node:test";
-import { Configuration } from "../src/config.js";
-import { addResult, Run } from "../src/run.js";
+import { Configuration } from "../src/core/config.js";
+import { addResult, Run } from "../src/core/run.js";
 import { cleanup, commitAll, fixture, write } from "./helpers.js";
 
 after(cleanup);

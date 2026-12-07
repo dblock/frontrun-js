@@ -1,6 +1,8 @@
 import { readdirSync } from "node:fs";
 import path from "node:path";
 
+/** The extensions of JavaScript and TypeScript files, as a glob group. */
+export const EXTENSIONS = "{js,mjs,cjs,jsx,ts,mts,cts,tsx}";
 const SPECIAL = /[.+^$()|\\/]/;
 
 /**

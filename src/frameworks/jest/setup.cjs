@@ -3,7 +3,7 @@
 // Runs in Jest's sandbox before each test file, and attributes coverage to its tests when the main process records.
 
 const path = require("node:path");
-const { tracker } = require("../recorder.cjs");
+const { tracker } = require("../../core/recorder.cjs");
 
 // Jest provides its hooks and expect as globals.
 const { afterAll, afterEach, beforeEach, expect } = /** @type {any} */ (globalThis);

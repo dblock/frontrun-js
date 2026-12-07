@@ -1,15 +1,15 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { Configuration, SCOPES } from "./config.js";
+import { Configuration, SCOPES } from "./core/config.js";
 import { version } from "./index.js";
-import { FrontrunError } from "./log.js";
-import { Plan } from "./plan.js";
-import { compareKeys } from "./ranker.js";
-import { LIMITS, Selection } from "./selection.js";
-import { Store } from "./store.js";
-/** @import { Scope } from "./config.js" */
-/** @import { SortKey } from "./ranker.js" */
+import { FrontrunError } from "./core/log.js";
+import { Plan } from "./core/plan.js";
+import { compareKeys } from "./core/ranker.js";
+import { LIMITS, Selection } from "./core/selection.js";
+import { Store } from "./core/store.js";
+/** @import { Scope } from "./core/config.js" */
+/** @import { SortKey } from "./core/ranker.js" */
 
 export const USAGE = `Usage: frontrun list [--only likely|affected] [--format files|tests] [--explain]
        frontrun status
@@ -164,7 +164,7 @@ function status(args, { out, env, root }) {
 function baselineText(store) {
   const problem = store.baselineProblem;
   if (problem) return `none, because ${problem}`;
-  const data = /** @type {import("./store.js").Baseline} */ (store.baseline);
+  const data = /** @type {import("./core/store.js").Baseline} */ (store.baseline);
   return `${String(data.sha).slice(0, 12)} from ${data.time} with Node.js ${data.node}, ${count(data.tests, "test")}`;
 }
 

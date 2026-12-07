@@ -6,13 +6,13 @@ import { appendFileSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFile
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { Bench } from "tinybench";
-import { CoverageIndex } from "../src/changes.js";
+import { CoverageIndex } from "../src/core/changes.js";
 import { main } from "../src/cli.js";
-import { Configuration } from "../src/config.js";
-import { Plan } from "../src/plan.js";
-import { alignLines } from "../src/recorder.cjs";
-import { orderFiles } from "../src/run.js";
-import { Store } from "../src/store.js";
+import { Configuration } from "../src/core/config.js";
+import { Plan } from "../src/core/plan.js";
+import { alignLines } from "../src/core/recorder.cjs";
+import { orderFiles } from "../src/core/run.js";
+import { Store } from "../src/core/store.js";
 
 const QUICK = process.argv.includes("--quick");
 const SIZES = QUICK ? [100, 1000] : [100, 1000, 5000];
@@ -63,9 +63,9 @@ function generate(tests) {
   git(dir, "init", "-q", "-b", "main");
   git(dir, "add", "-A");
   git(dir, "commit", "-q", "-m", "Generate.");
-  /** @type {import("../src/store.js").Coverage} */
+  /** @type {import("../src/core/store.js").Coverage} */
   const coverage = {};
-  /** @type {Map<string, import("../src/store.js").Result>} */
+  /** @type {Map<string, import("../src/core/store.js").Result>} */
   const results = new Map();
   for (let index = 0; index < tests; index++) {
     const file = testFiles[Math.floor(index / TESTS_PER_FILE)];

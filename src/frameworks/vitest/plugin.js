@@ -1,11 +1,11 @@
 import { fileURLToPath } from "node:url";
 import { BaseSequencer } from "vitest/node";
-import { addResult } from "./run.js";
-import { Session } from "./session.js";
-/** @import { Result } from "./store.js" */
+import { addResult } from "../../core/run.js";
+import { Session } from "../../core/session.js";
+/** @import { Result } from "../../core/store.js" */
 
 const STATE = Symbol.for("frontrun.vitest");
-const SETUP = fileURLToPath(new URL("vitest/setup.js", import.meta.url));
+const SETUP = fileURLToPath(new URL("setup.js", import.meta.url));
 /** The key under which workers `inject` the recorder's settings. */
 const PROVIDED = "frontrun.recorder";
 
@@ -51,7 +51,6 @@ export function createSequencer(Base = BaseSequencer) {
         full,
         conflict,
         seed: config.sequence?.seed,
-        runner: "Vitest",
       });
       state().session = session;
       // Vitest 3 starts workers with the environment it had before sorting, so the workers get the recorder's settings through `inject`.

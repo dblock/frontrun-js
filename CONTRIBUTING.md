@@ -38,8 +38,9 @@ Continuous integration has these conventions:
 Tests live in `test/` and use `node --test`.
 
 - `test/helpers.js` creates temporary Git repositories with linked runners and runs Vitest, Jest, Mocha, and the `frontrun` command in subprocesses with a clean environment.
-- `test/runners.test.js` runs the same scenario with each runner: record, change a line, select, fail, disable, and add a file.
-- `test/integrations.test.js` covers each runner's own options, such as filters, `.only`, shards, TypeScript, nested suites, and invalid configuration.
+- `test/runners.test.js` runs the same scenario with every framework: record, change a line, select, fail, disable, and add a file. `test/frameworks/<name>.js` has each framework's command and project.
+- `test/frameworks/<name>.test.js` covers each runner's own options, such as filters, `.only`, shards, TypeScript, nested suites, and invalid configuration.
+- `test/frameworks.test.js` checks that each framework has an export, optional peer dependencies, and tests.
 - The other tests cover the core modules and the command directly.
 
 `test/package.test.js` packs the real archive with `npm pack`, checks its exact file list, installs it in a temporary consumer, and imports its entry points. Set `PACKAGE_ARCHIVE` to validate an existing archive instead; an empty value packs a fresh one.
@@ -47,6 +48,15 @@ Tests live in `test/` and use `node --test`.
 `test/release.test.js` runs `createReleaseWorkflow` from `npr.config.js` with npm-package-release's simulated registry and release host against a local Git remote, without publishing. It skips below that tool's Node.js minimum, 22.14.
 
 Add focused behavioral tests for new or fixed behavior, including errors and edge cases, and prefer real runner subprocesses and installed-consumer fixtures over mocks. Aim for coverage close to 100% of runtime code, inspect line and branch coverage with `npm run test:coverage`, and report gaps rather than adding trivial assertions or excluding real code.
+
+## Adding a Framework
+
+1. Create `src/frameworks/<name>/` with the integration and a `descriptor.js`. The descriptor must not import the runner. The `frontrun` command loads it without the runner installed.
+2. Use `Session` when the runner orders test files and runs them in workers. Use `TestSession` when it orders individual tests in one process.
+3. Add the descriptor to `src/frameworks/index.js`.
+4. Add the `./<name>` export and the optional peer dependency to `package.json`.
+5. Add `test/frameworks/<name>.js` and `test/frameworks/<name>.test.js`, and list the new files in `test/package.test.js`.
+6. Add a demo in `demos/<name>/`, and document the framework in the README and `docs/`.
 
 ## Benchmarks
 

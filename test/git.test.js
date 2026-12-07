@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { rmSync } from "node:fs";
 import path from "node:path";
 import { after, test } from "node:test";
-import { Git, parseDiff } from "../src/git.js";
-import { FrontrunError } from "../src/log.js";
+import { Git, parseDiff } from "../src/core/git.js";
+import { FrontrunError } from "../src/core/log.js";
 import { cleanup, commitAll, fixture, git, write } from "./helpers.js";
 
 after(cleanup);
