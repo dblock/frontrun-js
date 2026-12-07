@@ -1,0 +1,12 @@
+{
+  "name": "frontrun-demo-mocha",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "mocha"
+  },
+  "devDependencies": {
+    "frontrun": "file:../..",
+    "mocha": "^12.0.3"
+  }
+}

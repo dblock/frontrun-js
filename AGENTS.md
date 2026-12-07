@@ -20,6 +20,7 @@ Read [Contributing](CONTRIBUTING.md) for setup, commands, tests, and PR rules, a
 - Do not merge, publish, dispatch a release workflow, create release tags, or change repository protections without authorization. See RELEASING.
 - Releases use the exact development dependency `npm-package-release` and its reusable workflow at the matching tag; upgrade both together. The release workflow is the only exception to pull-request-only changes: it pushes the release commit, tag, and next development commit directly to `master`, and removing the pull request rule from the ruleset for it lets every writer push there.
 - Keep `assets/logo.svg` as the editable logo source, and update its provenance in DESIGN when it changes.
+- Keep the demos in `demos/` working, and record `demo.gif` and `demo.mp4` again with `vhs demo.tape` when a change alters their output. Update the output in each demo's README to match.
 - Keep `npm run bench` working, and report measured before-and-after numbers from it for performance changes.
 - Keep `test/release.test.js` running `createReleaseWorkflow` with simulated publication, and never run `npr prepare` or `npr release` as a preview in a real checkout.
 - Never force-push `master`.

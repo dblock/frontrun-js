@@ -8,6 +8,16 @@ Run the JavaScript tests most likely to fail first, based on the code you change
 
 Frontrun drops into Vitest, Jest, and Mocha. Add the package, add it to your runner's configuration, and keep running your tests as before. There is no separate step to build a coverage map, no command that picks the tests, and no service. Each normal run records what the next one needs.
 
+Each recording breaks a line, runs only the likely tests, then all the tests, and fixes it. With Vitest and Jest, Frontrun selects whole test files.
+
+![Frontrun running the likely Vitest test files first](demos/vitest/demo.gif)
+
+With Mocha, it selects single tests.
+
+![Frontrun running the likely Mocha tests first](demos/mocha/demo.gif)
+
+See the [demos](demos/README.md) for Vitest, Jest, and Mocha.
+
 ## Installation
 
 Frontrun requires Node.js 22.12 or newer, Git, and one of Vitest `>=3.2 <6`, Jest `>=30 <31`, or Mocha `>=10 <13`.
@@ -101,6 +111,7 @@ Frontrun needs no configuration. To change where it keeps data, which changes it
 - [Configuration](docs/configuration.md)
 - [GitHub Actions](docs/github-actions.md)
 - [Limitations](docs/limitations.md)
+- [Demos](demos/README.md)
 
 ## Contributing
 

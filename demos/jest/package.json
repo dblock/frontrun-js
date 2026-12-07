@@ -1,0 +1,11 @@
+{
+  "name": "frontrun-demo-jest",
+  "private": true,
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "frontrun": "file:../..",
+    "jest": "^30.5.2"
+  }
+}
