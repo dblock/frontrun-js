@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/dblock/frontrun-js/master/assets/logo.svg" alt="Frontrun logo: a red and a green chevron on a yellow square" width="160">
+
 # Frontrun
 
 [![npm](https://img.shields.io/npm/v/frontrun.svg)](https://www.npmjs.com/package/frontrun) [![Test](https://github.com/dblock/frontrun-js/actions/workflows/test.yml/badge.svg)](https://github.com/dblock/frontrun-js/actions/workflows/test.yml) [![Lint](https://github.com/dblock/frontrun-js/actions/workflows/lint.yml/badge.svg)](https://github.com/dblock/frontrun-js/actions/workflows/lint.yml) [![Package](https://github.com/dblock/frontrun-js/actions/workflows/package.yml/badge.svg)](https://github.com/dblock/frontrun-js/actions/workflows/package.yml) [![Coverage Status](https://coveralls.io/repos/github/dblock/frontrun-js/badge.svg?branch=master)](https://coveralls.io/github/dblock/frontrun-js?branch=master)

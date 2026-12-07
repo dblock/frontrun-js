@@ -64,3 +64,7 @@ Runners mark partial runs differently. Vitest 5 keeps `.only` as a flag on the t
 Frontrun has no runtime dependencies. Glob matching, source map decoding, and line alignment are small enough to keep in the package, which keeps installation light and avoids version conflicts with the projects that use it. It uses Node.js for the rest: `node:util`'s `parseArgs` for the command, and `node:zlib` for the coverage file and the CRC-32 tiebreak.
 
 Benchmarks use [tinybench](https://github.com/tinylibs/tinybench), a maintained library with no dependencies that reports latency percentiles, instead of hand-written timers. It is a development dependency only.
+
+## Logo
+
+The logo in `assets/logo.svg` is a hand-written SVG adapted from the [Frontrun](https://github.com/dblock/frontrun) Ruby gem's logo, which uses the same MIT license: two chevrons, like a fast-forward button. The red chevron comes first, for the failing tests that run first, and the green one follows, for the tests that pass. The red is the xterm terminal red `#cd0000`, as in the Ruby logo. The square is JavaScript yellow `#f7df1e` instead of dark green, and the green is darkened from `#00cd00` to `#008a00` to stay visible on yellow. Two chevrons with a gap stay legible down to 16 pixels. Edit the SVG directly; no render step is needed. The README links it from the `master` branch by absolute URL, so it also shows on npm, and the package does not include it.
