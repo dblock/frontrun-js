@@ -24,7 +24,14 @@ Run `npm test` and `npm run lint` before every push, including PR updates. `npm 
 
 Keep Markdown paragraphs on one source line. Use title case for Markdown headings and for YAML workflow, job, and step display names, preserving proper names, acronyms, identifiers, and expressions. YAML display names are a convention without a checker.
 
-Test, Lint, and Package are separate GitHub Actions workflows with least-privilege permissions, npm caching, and a concurrency group that cancels superseded pull request runs. The Test matrix uses one `matrix.entry` array of explicit inline combinations, without `include` or `exclude`, and covers the supported Node.js floor and current releases. One entry installs the oldest supported Vitest, Jest, and Mocha over the locked versions. A coverage job reports to Coveralls. Package validates the packed consumer on Linux and macOS. The packed-consumer test lists the archive with `tar` instead of parsing `npm pack --json`, whose output differs between npm 11 and the release workflow's npm 12. No Danger checks are configured.
+Continuous integration has these conventions:
+
+- Test, Lint, and Package are separate GitHub Actions workflows with least-privilege permissions, npm caching, and a concurrency group that cancels superseded pull request runs.
+- The Test matrix uses one `matrix.entry` array of explicit inline combinations, without `include` or `exclude`, and covers the supported Node.js floor and current releases.
+- One entry installs the oldest supported Vitest, Jest, and Mocha over the locked versions.
+- A coverage job reports to Coveralls, and a Benchmarks job runs the quick benchmarks.
+- Package validates the packed consumer on Linux and macOS. The packed-consumer test lists the archive with `tar` instead of parsing `npm pack --json`, whose output differs between npm 11 and the release workflow's npm 12.
+- No Danger checks are configured.
 
 ## Tests
 
