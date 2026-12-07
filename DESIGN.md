@@ -62,3 +62,5 @@ Runners mark partial runs differently. Vitest 5 keeps `.only` as a flag on the t
 ## Libraries
 
 Frontrun has no runtime dependencies. Glob matching, source map decoding, and line alignment are small enough to keep in the package, which keeps installation light and avoids version conflicts with the projects that use it. It uses Node.js for the rest: `node:util`'s `parseArgs` for the command, and `node:zlib` for the coverage file and the CRC-32 tiebreak.
+
+Benchmarks use [tinybench](https://github.com/tinylibs/tinybench), a maintained library with no dependencies that reports latency percentiles, instead of hand-written timers. It is a development dependency only.

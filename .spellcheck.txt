@@ -4,5 +4,6 @@ frontrun
 Frontrun
 js
 JSDoc
+tinybench
 Vitest
 Vitest's
