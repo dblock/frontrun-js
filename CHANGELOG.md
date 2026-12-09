@@ -5,6 +5,7 @@
 - [#20](https://github.com/dblock/frontrun-js/pull/20): Support Jest 29.7 - [@dblock](https://github.com/dblock).
 - [#21](https://github.com/dblock/frontrun-js/pull/21): Support Jest 28 - [@dblock](https://github.com/dblock).
 - [#22](https://github.com/dblock/frontrun-js/pull/22): Support Vitest 3.0 and 3.1 - [@dblock](https://github.com/dblock).
+- [#24](https://github.com/dblock/frontrun-js/pull/24): Support Vitest 2.1 - [@dblock](https://github.com/dblock).
 - Your contribution here.
 
 ## 0.1.0 (2026/12/07)
