@@ -46,7 +46,7 @@ describe("vitest", { concurrency: false }, () => {
   });
 
   // On Windows CI, Vitest reports that it cannot find the file of a file:line location; -t covers partial runs there.
-  test("does not record a run of a location", { skip: process.platform === "win32" && "Vitest does not find the location on Windows CI" }, () => {
+  test("does not record a run of a location", { skip: (process.platform === "win32" && "Vitest does not find the location on Windows CI") || (VITEST_MAJOR < 3 && "Vitest 2 has no file:line locations") }, () => {
     const located = run(["test/add.test.ts:3"]);
     assert.equal(located.status, 0, located.output);
     assert.equal(data(dir).baseline, undefined);
