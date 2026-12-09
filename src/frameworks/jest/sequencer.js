@@ -18,7 +18,16 @@ export function state() {
 }
 
 /**
- * Jest's own sequencer, from the project, or else from Jest's dependencies.
+ * Resolves a module as seen from another module's file.
+ * @param {NodeJS.Require} from
+ * @param {string} name
+ */
+function resolveFrom(from, name) {
+  return createRequire(from.resolve(name));
+}
+
+/**
+ * Jest's own sequencer, from the project, or else from Jest's dependencies: its core, or the configuration package, which holds it in Jest 28.
  * @param {string} rootDir
  */
 function loadBase(rootDir) {
@@ -27,8 +36,12 @@ function loadBase(rootDir) {
   try {
     resolved = project.resolve("@jest/test-sequencer");
   } catch {
-    const core = createRequire(project.resolve("jest")).resolve("@jest/core");
-    resolved = createRequire(core).resolve("@jest/test-sequencer");
+    const core = resolveFrom(resolveFrom(project, "jest"), "@jest/core");
+    try {
+      resolved = core.resolve("@jest/test-sequencer");
+    } catch {
+      resolved = resolveFrom(core, "jest-config").resolve("@jest/test-sequencer");
+    }
   }
   const loaded = project(resolved);
   return loaded.default ?? loaded;
