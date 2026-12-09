@@ -14,7 +14,7 @@ The recording breaks a line, runs only the likely tests, then all the tests, and
 
 ## Installation
 
-Frontrun requires Node.js 22.12 or newer, Git, and one of Vitest `>=3.2 <6`, Jest `>=30 <31`, or Mocha `>=10 <13`.
+Frontrun requires Node.js 22.12 or newer, Git, and one of Vitest `>=3.2 <6`, Jest `>=29.7 <31`, or Mocha `>=10 <13`.
 
 ```sh
 npm install --save-dev frontrun

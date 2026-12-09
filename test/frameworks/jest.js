@@ -15,6 +15,6 @@ export default {
     "test/sub.test.js": 'const { sub } = require("../src/math.js");\ntest("subtracts", () => {\n  expect(sub(3, 2)).toBe(1);\n});\n',
   },
   math: (source) => `${source}\nmodule.exports = { add, sub };\n`,
-  oldest: ["jest@30.0", "@jest/test-sequencer@30.0"],
+  oldest: ["jest@29.7", "@jest/test-sequencer@29.7"],
   args: ["--verbose"],
 };
