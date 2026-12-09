@@ -1,3 +1,4 @@
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { BaseSequencer } from "vitest/node";
 import { addResult } from "../../core/run.js";
@@ -38,6 +39,9 @@ export function createSequencer(Base = BaseSequencer) {
     /** @param {import("vitest/node").TestSpecification[]} files */
     async sort(files) {
       const sorted = await super.sort(files);
+      // Vitest 3.0 has no configureVitest hook, so the sequencer, which every run uses, adds the reporter to the running ones.
+      const reporters = /** @type {unknown[]} */ (/** @type {any} */ (this.ctx).reporters);
+      if (!reporters.includes(reporter)) reporters.push(reporter);
       const config = this.ctx.config;
       const all = config.watch ? [] : await this.ctx.globTestSpecifications();
       const full = !config.watch && !config.testNamePattern && !config.shard && config.standalone !== true && !sorted.some(filtered);
@@ -117,12 +121,7 @@ export default function frontrun() {
     name: "frontrun",
     /** @param {{ test?: { sequence?: { sequencer?: typeof BaseSequencer } } }} config */
     config(config) {
-      return { test: { setupFiles: [SETUP], sequence: { sequencer: createSequencer(config.test?.sequence?.sequencer) } } };
-    },
-    /** @param {{ vitest: { config: { reporters: unknown[] } } }} context */
-    configureVitest({ vitest }) {
-      const reporters = vitest.config.reporters;
-      if (!reporters.includes(reporter)) reporters.push(reporter);
+      return { server: { fs: { allow: [path.dirname(SETUP)] } }, test: { setupFiles: [SETUP], sequence: { sequencer: createSequencer(config.test?.sequence?.sequencer) } } };
     },
   });
 }
