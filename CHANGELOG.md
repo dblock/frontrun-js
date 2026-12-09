@@ -1,7 +1,8 @@
 # Changelog
 
-## 0.1.1 (Next)
+## 0.2.0 (Next)
 
+- [#20](https://github.com/dblock/frontrun-js/pull/20): Support Jest 29.7 - [@dblock](https://github.com/dblock).
 - Your contribution here.
 
 ## 0.1.0 (2026/12/07)

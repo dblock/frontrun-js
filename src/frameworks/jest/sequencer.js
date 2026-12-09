@@ -38,50 +38,72 @@ function loadBase(rootDir) {
  * Whether options run only some tests.
  * @param {Record<string, any>} globalConfig
  */
-function filtered(globalConfig) {
+export function filtered(globalConfig) {
   if (FILTERS.some((name) => Boolean(globalConfig[name]))) return true;
   if (globalConfig.nonFlagArgs?.length > 0) return true;
   if (globalConfig.testPathPatterns?.patterns?.length > 0) return true;
   return Boolean(globalConfig.testPathPattern);
 }
 
+/**
+ * Whether Jest's V8 coverage is on, which Frontrun cannot record next to.
+ * @param {Record<string, any>} globalConfig
+ */
+export function conflict(globalConfig) {
+  return globalConfig.collectCoverage && globalConfig.coverageProvider === "v8" ? "Jest's V8 coverage is on" : undefined;
+}
+
 /** Orders test files by Frontrun's plan, on top of Jest's own sequencer. */
 export default class FrontrunSequencer {
-  /** @param {{ globalConfig: Record<string, any>, contexts?: unknown }} options */
+  /**
+   * Jest 30 passes its global configuration. Jest 29 passes nothing, so the reporter completes the session when it gets the configuration.
+   * @param {{ globalConfig?: Record<string, any>, contexts?: unknown }} [options]
+   */
   constructor(options) {
-    const Base = loadBase(options.globalConfig.rootDir);
-    this.base = new Base(options);
-    this.globalConfig = options.globalConfig;
+    this.options = options;
+    /** @type {any} */
+    this.jest = undefined;
+    this.globalConfig = options?.globalConfig;
   }
 
-  /** @param {...any} args */
-  shard(...args) {
-    return this.base.shard(...args);
+  /**
+   * Jest's own sequencer, created on first use because Jest 29 gives the project's root only with the tests.
+   * @param {{ context?: { config?: { rootDir?: string } } }[]} tests
+   * @returns {any}
+   */
+  base(tests = []) {
+    this.jest ??= new (loadBase(this.globalConfig?.rootDir ?? tests[0]?.context?.config?.rootDir ?? process.cwd()))(this.options);
+    return this.jest;
+  }
+
+  /** @param {any[]} tests @param {...any} args */
+  shard(tests, ...args) {
+    return this.base(tests).shard(tests, ...args);
   }
 
   /** @param {...any} args */
   cacheResults(...args) {
-    return this.base.cacheResults(...args);
+    return this.base(args[0]).cacheResults(...args);
   }
 
-  /** @param {...any} args */
-  allFailedTests(...args) {
-    return this.base.allFailedTests(...args);
+  /** @param {any[]} tests @param {...any} args */
+  allFailedTests(tests, ...args) {
+    return this.base(tests).allFailedTests(tests, ...args);
   }
 
-  /** @param {{ path: string }[]} tests */
+  /** @param {{ path: string, context?: { config?: { rootDir?: string } } }[]} tests */
   async sort(tests) {
-    const sorted = /** @type {{ path: string }[]} */ (await this.base.sort(tests));
+    const sorted = /** @type {{ path: string }[]} */ (await this.base(tests).sort(tests));
     const config = this.globalConfig;
     const files = sorted.map((test) => test.path);
     const session = Session.start({
       framework: "jest",
-      root: config.rootDir,
+      root: config?.rootDir ?? tests[0]?.context?.config?.rootDir ?? process.cwd(),
       files,
       all: files,
-      full: !filtered(config),
-      conflict: config.collectCoverage && config.coverageProvider === "v8" ? "Jest's V8 coverage is on" : undefined,
-      seed: config.seed,
+      full: config ? !filtered(config) : undefined,
+      conflict: config ? conflict(config) : undefined,
+      seed: config?.seed,
     });
     state().session = session;
     if (!session) return sorted;

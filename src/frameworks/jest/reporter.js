@@ -1,10 +1,14 @@
 import { addResult } from "../../core/run.js";
-import { state } from "./sequencer.js";
+import { conflict, filtered, state } from "./sequencer.js";
 /** @import { Result } from "../../core/store.js" */
 
 /** Saves the results and coverage of a Jest run. */
 export default class FrontrunReporter {
-  constructor() {
+  /** @param {Record<string, any>} [globalConfig] */
+  constructor(globalConfig) {
+    // Jest 29 creates the sequencer without its options, so the session starts recording once the reporter has them.
+    const session = state().session;
+    if (globalConfig && session?.pending) session.record({ full: !filtered(globalConfig), conflict: conflict(globalConfig) });
     this.onRunStart();
   }
 

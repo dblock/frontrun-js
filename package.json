@@ -1,6 +1,6 @@
 {
   "name": "frontrun",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Run the JavaScript tests most likely to fail first, based on the code you changed and the tests that failed last time.",
   "type": "module",
   "exports": {
@@ -82,8 +82,8 @@
     ]
   },
   "peerDependencies": {
-    "@jest/test-sequencer": ">=30.0.0 <31",
-    "jest": ">=30.0.0 <31",
+    "@jest/test-sequencer": ">=29.7.0 <31",
+    "jest": ">=29.7.0 <31",
     "mocha": ">=10.0.0 <13",
     "vitest": ">=3.2.0 <6"
   },
