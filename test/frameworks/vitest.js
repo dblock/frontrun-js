@@ -15,6 +15,6 @@ export default {
     "test/sub.test.js": 'import { expect, test } from "vitest";\nimport { sub } from "../src/math.js";\ntest("subtracts", () => {\n  expect(sub(3, 2)).toBe(1);\n});\n',
   },
   math: (source) => `${source}\nexport { add, sub };\n`,
-  oldest: ["vitest@3.2"],
+  oldest: ["vitest@3.0"],
   args: ["--reporter=verbose"],
 };
