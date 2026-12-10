@@ -57,11 +57,27 @@ The core in `src/core/` knows no runner. Each framework has a folder in `src/fra
 
 The core has two kinds of session. `Session` orders test files, for runners that run them in workers. `TestSession` orders individual tests, and records them in the same process.
 
-Vitest and Jest run test files in parallel workers, so Frontrun orders and selects files, through a Vitest plugin and sequencer and a Jest sequencer. Each adds a setup file that records in the workers, and a reporter that saves results in the main process. Vitest 3 starts workers with the environment it had before sorting, so the Vitest plugin passes the recorder's settings to workers with `provide` and `inject`. Jest's sequencer receives the global configuration only from Jest 30, and Frontrun needs it to tell a full run from a filtered one, so Jest 29 is not supported. The Vitest plugin wraps a custom sequencer, and the Jest helper keeps existing reporters and setup files.
+Vitest and Jest run test files in parallel workers, so Frontrun orders and selects files, through a Vitest plugin and sequencer and a Jest sequencer. Each adds a setup file that records in the workers, and a reporter that saves results in the main process. Vitest 3 starts workers with the environment it had before sorting, so the Vitest plugin passes the recorder's settings to workers with `provide` and `inject`. Jest's sequencer receives the global configuration only from Jest 30, and Frontrun needs it to tell a full run from a filtered one, so before Jest 30 the sequencer orders the files and the reporter, which gets the configuration in every version, tells the session whether the run is full before any test runs. The Vitest plugin wraps a custom sequencer, and the Jest helper keeps existing reporters and setup files.
 
 Mocha runs tests in one process, so Frontrun orders and filters the root suite before it runs, through root hooks that report each test to a `TestSession`. Mocha's `--parallel` mode loads root hooks only in workers, so Frontrun does nothing there.
 
-Runners mark partial runs differently. Vitest 5 keeps `.only` as a flag on the test module, and Vitest 3 and 4 keep no trace of it. Jest reports tests excluded by `.only` as pending, like skipped tests, and keeps the flag only in jest-circus's internal state, so the setup file reads that state and treats its absence as no `.only`. Mocha exposes `hasOnly()` on the root suite.
+Runners mark partial runs differently. Vitest 5 keeps `.only` as a flag on the test module, and Vitest 2, 3, and 4 keep no trace of it. Jest reports tests excluded by `.only` as pending, like skipped tests, and keeps the flag only in jest-circus's internal state, so the setup file reads that state and treats its absence as no `.only`. Mocha exposes `hasOnly()` on the root suite.
+
+## Supported Runner Versions
+
+Frontrun supports Jest `>=27 <31`, Vitest `>=2.1 <6`, and Mocha `>=10 <13`. The integration code is the same for every version except where a runner changed an interface Frontrun uses. Those differences live in one module per runner, so that the rest reads the same for all versions, and each is listed at the top of that module.
+
+| Runner | Version | Difference | Where |
+| --- | --- | --- | --- |
+| Jest | 27 to 29 | The sequencer gets no global configuration, nor the project's root. The reporter finishes the session. | `jest/compat.js`, `jest/reporter.js` |
+| Jest | 28 and later | `@jest/test-sequencer` can be under `jest-config`, not only `@jest/core`. | `jest/compat.js` |
+| Jest | 27 to 29 | The test path filter is `testPathPattern`, not `testPathPatterns`. | `jest/compat.js` |
+| Vitest | 2 | Reports with `onFinished` and a task tree, and looks up test files with `globTestSpecs`. | `vitest/legacy.js`, `vitest/compat.js` |
+| Vitest | 3.0 | No `configureVitest` hook, so the sequencer adds the reporter. | `vitest/compat.js` |
+| Vitest | before 3.2 | Does not serve the setup file from the folder of this package. | `vitest/compat.js` |
+| Vitest | 2 to 4 | Keeps no trace of `.only`. | `vitest/plugin.js` |
+
+CI installs each supported version that the lockfile does not into the `versions` matrix of `test.yml`. Add an entry when a new version needs its own code or tests.
 
 ## Libraries
 
