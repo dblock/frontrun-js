@@ -1,11 +1,7 @@
-import { createRequire } from "node:module";
-import path from "node:path";
 import { Session } from "../../core/session.js";
+import { loadSequencer, recordingOptions, rootDir } from "./compat.js";
 
 const STATE = Symbol.for("frontrun.jest");
-
-/** Options that run only some tests, so that a run with any of them is not full. */
-const FILTERS = ["testNamePattern", "onlyChanged", "changedSince", "findRelatedTests", "onlyFailures", "lastCommit", "shard", "watch", "watchAll", "listTests"];
 
 /**
  * The session of the current run, shared with the reporter.
@@ -17,59 +13,10 @@ export function state() {
   return holder[STATE];
 }
 
-/**
- * Resolves a module as seen from another module's file.
- * @param {NodeJS.Require} from
- * @param {string} name
- */
-function resolveFrom(from, name) {
-  return createRequire(from.resolve(name));
-}
-
-/**
- * Jest's own sequencer, from the project, or else from Jest's dependencies: its core, or the configuration package, which holds it in Jest 28.
- * @param {string} rootDir
- */
-function loadBase(rootDir) {
-  const project = createRequire(path.join(rootDir, "package.json"));
-  let resolved;
-  try {
-    resolved = project.resolve("@jest/test-sequencer");
-  } catch {
-    const core = resolveFrom(resolveFrom(project, "jest"), "@jest/core");
-    try {
-      resolved = core.resolve("@jest/test-sequencer");
-    } catch {
-      resolved = resolveFrom(core, "jest-config").resolve("@jest/test-sequencer");
-    }
-  }
-  const loaded = project(resolved);
-  return loaded.default ?? loaded;
-}
-
-/**
- * Whether options run only some tests.
- * @param {Record<string, any>} globalConfig
- */
-export function filtered(globalConfig) {
-  if (FILTERS.some((name) => Boolean(globalConfig[name]))) return true;
-  if (globalConfig.nonFlagArgs?.length > 0) return true;
-  if (globalConfig.testPathPatterns?.patterns?.length > 0) return true;
-  return Boolean(globalConfig.testPathPattern);
-}
-
-/**
- * Whether Jest's V8 coverage is on, which Frontrun cannot record next to.
- * @param {Record<string, any>} globalConfig
- */
-export function conflict(globalConfig) {
-  return globalConfig.collectCoverage && globalConfig.coverageProvider === "v8" ? "Jest's V8 coverage is on" : undefined;
-}
-
 /** Orders test files by Frontrun's plan, on top of Jest's own sequencer. */
 export default class FrontrunSequencer {
   /**
-   * Jest 30 passes its global configuration. Jest 29 passes nothing, so the reporter completes the session when it gets the configuration.
+   * Jest 30 passes its global configuration. Jest 27 to 29 pass nothing, so the reporter completes the session when it gets the configuration.
    * @param {{ globalConfig?: Record<string, any>, contexts?: unknown }} [options]
    */
   constructor(options) {
@@ -80,12 +27,12 @@ export default class FrontrunSequencer {
   }
 
   /**
-   * Jest's own sequencer, created on first use because Jest 29 gives the project's root only with the tests.
-   * @param {{ context?: { config?: { rootDir?: string } } }[]} tests
+   * Jest's own sequencer, created on first use because Jest 27 to 29 give the project's root only with the tests.
+   * @param {import("./compat.js").TestWithContext[]} tests
    * @returns {any}
    */
   base(tests = []) {
-    this.jest ??= new (loadBase(this.globalConfig?.rootDir ?? tests[0]?.context?.config?.rootDir ?? process.cwd()))(this.options);
+    this.jest ??= new (loadSequencer(rootDir(this.globalConfig, tests)))(this.options);
     return this.jest;
   }
 
@@ -104,18 +51,18 @@ export default class FrontrunSequencer {
     return this.base(tests).allFailedTests(tests, ...args);
   }
 
-  /** @param {{ path: string, context?: { config?: { rootDir?: string } } }[]} tests */
+  /** @param {({ path: string } & import("./compat.js").TestWithContext)[]} tests */
   async sort(tests) {
     const sorted = /** @type {{ path: string }[]} */ (await this.base(tests).sort(tests));
     const config = this.globalConfig;
     const files = sorted.map((test) => test.path);
     const session = Session.start({
       framework: "jest",
-      root: config?.rootDir ?? tests[0]?.context?.config?.rootDir ?? process.cwd(),
+      root: rootDir(config, tests),
       files,
       all: files,
-      full: config ? !filtered(config) : undefined,
-      conflict: config ? conflict(config) : undefined,
+      // Without the global configuration, the session waits for the reporter to say whether the run is full.
+      ...(config ? recordingOptions(config) : { full: undefined }),
       seed: config?.seed,
     });
     state().session = session;
