@@ -7,6 +7,7 @@
 - [#22](https://github.com/dblock/frontrun-js/pull/22): Support Vitest 3.0 and 3.1 - [@dblock](https://github.com/dblock).
 - [#24](https://github.com/dblock/frontrun-js/pull/24): Support Vitest 2.1 - [@dblock](https://github.com/dblock).
 - [#25](https://github.com/dblock/frontrun-js/pull/25): Support Jest 27 - [@dblock](https://github.com/dblock).
+- [#26](https://github.com/dblock/frontrun-js/pull/26): Test every supported Jest, Vitest, and Mocha version range in CI - [@dblock](https://github.com/dblock).
 - Your contribution here.
 
 ## 0.1.0 (2026/12/07)

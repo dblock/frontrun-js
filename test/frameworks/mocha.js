@@ -15,6 +15,6 @@ export default {
     "test/sub.test.js": 'import assert from "node:assert";\nimport { sub } from "../src/math.js";\nit("subtracts", () => {\n  assert.equal(sub(3, 2), 1);\n});\n',
   },
   math: (source) => `${source}\nexport { add, sub };\n`,
-  oldest: ["mocha@10"],
+  install: (version) => [`mocha@${version}`],
   args: [],
 };

@@ -39,14 +39,13 @@ jobs:
       - name: Run Core Tests
         run: npm run test:core
   compatibility:
-    name: Test Frameworks on Node ${{ matrix.entry.node }} on ${{ matrix.entry.os }} With ${{ matrix.entry.versions }} Versions
+    name: Test Frameworks on Node ${{ matrix.entry.node }} on ${{ matrix.entry.os }}
     runs-on: ${{ matrix.entry.os }}
     strategy:
       fail-fast: false
       matrix:
         entry:
-          - { node: "22.12.0", os: ubuntu-latest, versions: Oldest }
-          - { node: "26.14.0", os: windows-latest, versions: Latest }
+          - { node: "26.14.0", os: windows-latest }
     steps:
       - name: Check Out Source
         uses: actions/checkout@v7.0.1
@@ -59,8 +58,41 @@ jobs:
           cache: npm
       - name: Install Dependencies
         run: npm ci
-      - name: Install Oldest Supported Versions
-        if: matrix.entry.versions == 'Oldest'
-        run: node test/frameworks/oldest.js
       - name: Run Framework Tests
         run: node --test "test/frameworks/*.test.js"
+  versions:
+    name: Test ${{ matrix.entry.framework }} ${{ matrix.entry.version }} on Node ${{ matrix.entry.node }}
+    runs-on: ubuntu-latest
+    env:
+      FRAMEWORK: ${{ matrix.entry.framework }}
+      VERSION: ${{ matrix.entry.version }}
+    strategy:
+      fail-fast: false
+      matrix:
+        entry:
+          - { framework: jest, version: "27.5.1", node: "22.12.0" }
+          - { framework: jest, version: "28.1.3", node: "22.12.0" }
+          - { framework: jest, version: "29.7.0", node: "22.12.0" }
+          - { framework: vitest, version: "2.1.9", node: "22.12.0" }
+          - { framework: vitest, version: "3.0.9", node: "22.12.0" }
+          - { framework: vitest, version: "3.1.4", node: "22.12.0" }
+          - { framework: vitest, version: "3.2.7", node: "22.12.0" }
+          - { framework: vitest, version: "4.1.12", node: "22.12.0" }
+          - { framework: mocha, version: "10.8.2", node: "22.12.0" }
+          - { framework: mocha, version: "11.8.0", node: "22.12.0" }
+    steps:
+      - name: Check Out Source
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set Up Node
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: ${{ matrix.entry.node }}
+          cache: npm
+      - name: Install Dependencies
+        run: npm ci
+      - name: Install Runner Version
+        run: node test/frameworks/install.js "$FRAMEWORK" "$VERSION"
+      - name: Run Framework Tests
+        run: node --test "test/frameworks/$FRAMEWORK.test.js"

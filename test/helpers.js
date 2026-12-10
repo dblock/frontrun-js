@@ -14,7 +14,7 @@ export const BAD_CONFIG = { "frontrun.config.json": "[]" };
  * @property {string[]} command The arguments that start the runner with Node.js.
  * @property {Record<string, string>} files The project of the shared scenario.
  * @property {(source: string) => string} math Makes the scenario's source file a module.
- * @property {string[]} oldest The oldest supported versions of its packages, as npm install takes them.
+ * @property {(version: string) => string[]} install The packages that install a version of the runner, as npm install takes them.
  * @property {string[]} args The arguments of the shared scenario.
  */
 
