@@ -30,7 +30,7 @@ Continuous integration has these conventions:
 - Each matrix uses one `matrix.entry` array of explicit inline combinations, without `include` or `exclude`.
 - Test runs the core tests on the supported Node.js floor and current releases, and on Windows.
 - Each framework has its own workflow, such as Test Mocha in `test-mocha.yml`. It calls `test-framework.yml`, which runs that framework's tests on the development Node.js.
-- Test also runs every framework's tests together on the oldest Node.js with the oldest supported versions, and on Windows. `test/frameworks/oldest.js` installs those versions.
+- Test also runs every framework's tests together on Windows, and each framework's tests on the oldest Node.js against every supported version of its runner that the lockfile does not install. The `versions` matrix lists them as exact versions, and `test/frameworks/install.js <framework> <version>` installs one. Add an entry when a new runner version needs its own code or tests, and when the supported range widens.
 - Coverage reports to Coveralls, and Benchmarks runs the quick benchmarks.
 - Package validates the packed consumer on Linux and macOS. The packed-consumer test lists the archive with `tar` instead of parsing `npm pack --json`, whose output differs between npm 11 and the release workflow's npm 12.
 - No Danger checks are configured.
@@ -41,7 +41,7 @@ Tests live in `test/` and use `node --test`.
 
 - `test/helpers.js` creates temporary Git repositories with linked runners and runs Vitest, Jest, Mocha, and the `frontrun` command in subprocesses with a clean environment.
 - `test/frameworks/<name>.test.js` has one framework's tests. It runs the scenario in `test/frameworks/scenario.js`, which is the same for every framework: record, change a line, select, fail, disable, and add a file. Then it covers the runner's own options, such as filters, `.only`, shards, TypeScript, nested suites, and invalid configuration.
-- `test/frameworks/<name>.js` has the framework's command, its oldest supported versions, and the scenario's project.
+- `test/frameworks/<name>.js` has the framework's command, how to install a version of its runner, and the scenario's project.
 - `test/frameworks.test.js` checks that each framework has an export, optional peer dependencies, tests, and a workflow.
 - The other tests in `test/` cover the core modules and the command, and need no runner. `npm run test:core` runs them alone, and `node --test test/frameworks/<name>.test.js` runs one framework.
 
