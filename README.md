@@ -98,6 +98,14 @@ See [GitHub Actions](docs/github-actions.md) for how the cache works and for oth
 
 Frontrun needs no configuration. To change where it keeps data, which changes it ignores, and which changes run every test, see [Configuration](docs/configuration.md).
 
+## Install With an Agent
+
+Paste this to a coding agent, such as Claude Code, Codex, or Copilot, to add Frontrun to a project and tell the agent how to use it.
+
+```text
+Install Frontrun in this project: read https://raw.githubusercontent.com/dblock/frontrun-js/master/docs/agents.md and follow it.
+```
+
 ## Documentation
 
 - [How It Works](docs/how-it-works.md)
@@ -105,6 +113,7 @@ Frontrun needs no configuration. To change where it keeps data, which changes it
 - [Configuration](docs/configuration.md)
 - [GitHub Actions](docs/github-actions.md)
 - [Limitations](docs/limitations.md)
+- [Installing With an Agent](docs/agents.md)
 - [Demos](demos/README.md)
 
 ## Contributing
