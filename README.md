@@ -14,6 +14,14 @@ The recording breaks a line, runs only the likely tests, then all the tests, and
 
 ## Installation
 
+Paste this into your coding agent:
+
+```text
+Install Frontrun in this project: read https://raw.githubusercontent.com/dblock/frontrun-js/master/docs/agents.md and follow it.
+```
+
+To install manually:
+
 Frontrun requires Node.js 22.12 or newer, Git, and one of Vitest `>=2.1 <6`, Jest `>=27 <31`, or Mocha `>=10 <13`.
 
 ```sh
@@ -97,14 +105,6 @@ See [GitHub Actions](docs/github-actions.md) for how the cache works and for oth
 ## Configuration
 
 Frontrun needs no configuration. To change where it keeps data, which changes it ignores, and which changes run every test, see [Configuration](docs/configuration.md).
-
-## Install With an Agent
-
-Paste this to a coding agent, such as Claude Code, Codex, or Copilot, to add Frontrun to a project and tell the agent how to use it.
-
-```text
-Install Frontrun in this project: read https://raw.githubusercontent.com/dblock/frontrun-js/master/docs/agents.md and follow it.
-```
 
 ## Documentation
 
